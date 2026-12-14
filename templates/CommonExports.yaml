@@ -178,11 +178,6 @@ then = cache(period=100000,
 // Older versions can work without a cache.
 else = _GetDetails(OSPath=OSPath))
 
-LET GetDetails(OSPath) = cache(
-       period=100000,
-       func= _GetDetails(OSPath=OSPath),
-       name="GetDetails", key=OSPath.String)
-
 {{ range $idx, $r := .Rules -}}
 {{- if $r.VQL -}}
 // {{ .Description }}

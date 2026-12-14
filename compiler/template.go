@@ -143,7 +143,7 @@ func calculateTemplate(template_str string, params *ArtifactContent) (string, er
 			encoder := base64.NewEncoder(base64.StdEncoding, enc)
 			encoder.Write(bc.Bytes())
 			encoder.Close()
-			return string(enc.Bytes())
+			return wrapBase64(string(enc.Bytes()), 80, "")
 		},
 	}
 
@@ -249,4 +249,23 @@ func sanitize(in string) string {
 		in = in[1:]
 	}
 	return sanitizeRegex.ReplaceAllString(in, "_")
+}
+
+func wrapBase64(s string, lineWidth int, indent_str string) string {
+	var b strings.Builder
+	// Pre-allocate exact memory needed (original length + number of newlines)
+	b.Grow(len(s) + (len(s) / lineWidth))
+
+	for i := 0; i < len(s); i += lineWidth {
+		if i > 0 {
+			b.WriteByte('\n')
+			b.WriteString(indent_str)
+		}
+		end := i + lineWidth
+		if end > len(s) {
+			end = len(s)
+		}
+		b.WriteString(s[i:end])
+	}
+	return b.String()
 }
