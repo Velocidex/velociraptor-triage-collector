@@ -4,3 +4,6 @@
 [submodule "uac"]
 	path = uac
 	url = https://github.com/tclahr/uac.git
+[submodule "docs/themes/hugo-book"]
+	path = docs/themes/hugo-book
+	url = https://github.com/alex-shpak/hugo-book.git
