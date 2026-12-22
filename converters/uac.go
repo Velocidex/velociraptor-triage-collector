@@ -130,10 +130,12 @@ func UACConvert(
 			continue
 		}
 
-		result.Rules = append(result.Rules, &api.TargetRule{
-			Name: sanitize(strings.TrimPrefix(artifact.Description, result.Description)),
-			Glob: makeGlob(config, artifact),
-		})
+		for _, glob := range makeGlobs(config, artifact) {
+			result.Rules = append(result.Rules, &api.TargetRule{
+				Name: sanitize(strings.TrimPrefix(artifact.Description, result.Description)),
+				Glob: glob,
+			})
+		}
 	}
 
 	return yaml.Marshal(result)
@@ -150,15 +152,33 @@ var (
 	quoteRegex     = regexp.MustCompile(`"([^/"]+?)"`)
 	expansionRegex = regexp.MustCompile(`%([^/%]+?)%`)
 	slashRegex     = regexp.MustCompile("/+")
+
+	// The space between two paths. A space within a path is followed
+	// by something else (e.g. /Pictures/Photos Library.photoslibrary).
+	pathSepRegex = regexp.MustCompile(` +([/%])`)
 )
+
+// The path field may list several paths separated by spaces. Emit a
+// glob for each because a glob containing them all never matches.
+func makeGlobs(
+	config *api.Config,
+	artifact UACArtifact) (res []string) {
+	paths := pathSepRegex.ReplaceAllString(
+		strings.TrimSpace(artifact.Path), "\n$1")
+
+	for _, path := range strings.Split(paths, "\n") {
+		res = append(res, makeGlob(config, artifact, path))
+	}
+	return res
+}
 
 func makeGlob(
 	config *api.Config,
-	artifact UACArtifact) string {
-	base_path := artifact.Path
+	artifact UACArtifact, base_path string) string {
 
 	// Remove useless quotes
 	base_path = quoteRegex.ReplaceAllString(base_path, "$1")
+	base_path = strings.ReplaceAll(base_path, `\ `, " ")
 
 	// Replace expansions
 	base_path = expansionRegex.ReplaceAllStringFunc(
