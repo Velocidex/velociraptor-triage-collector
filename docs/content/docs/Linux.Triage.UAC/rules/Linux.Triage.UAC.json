@@ -5,15 +5,15 @@
    "Rules": [
     {
      "Name": "databases",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/AddressBook/AddressBook*.abcddb*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/AddressBook/AddressBook*.abcddb*"
     },
     {
      "Name": "Metadata_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/AddressBook/Metadata"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/AddressBook/Metadata"
     },
     {
      "Name": "Image_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/AddressBook/Images"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/AddressBook/Images"
     }
    ]
   },
@@ -23,19 +23,19 @@
    "Rules": [
     {
      "Name": "configuration_session_recordings_screenshot_chat_and_trace_files",
-     "Glob": "/{/home/*,/Users/*}/.anydesk"
+     "Glob": "/{/home/*,/root,/Users/*}/.anydesk"
     },
     {
      "Name": "session_recordings_screenshots_and_chat_log_files",
-     "Glob": "/{/home/*,/Users/*}/*/AnyDesk"
+     "Glob": "/{/home/*,/root,/Users/*}/*/AnyDesk"
     },
     {
      "Name": "screenshot_files",
-     "Glob": "/{/home/*,/Users/*}/anydesk*.png"
+     "Glob": "/{/home/*,/root,/Users/*}/anydesk*.png"
     },
     {
      "Name": "session_recording_files",
-     "Glob": "/{/home/*,/Users/*}/*.anydesk"
+     "Glob": "/{/home/*,/root,/Users/*}/*.anydesk"
     },
     {
      "Name": "global_configuration_and_connection_trace_files",
@@ -53,11 +53,11 @@
    "Rules": [
     {
      "Name": "database_file",
-     "Glob": "/{/home/*,/Users/*}/Library/Group Containers/group.com.apple.notes/NoteStore.sqlite*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Group Containers/group.com.apple.notes/NoteStore.sqlite*"
     },
     {
      "Name": "Voice_Memos_database_file",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/com.apple.voicememos/Recordings/CloudRecordings.db*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/com.apple.voicememos/Recordings/CloudRecordings.db*"
     }
    ]
   },
@@ -66,11 +66,15 @@
    "Description": "Collect metadata about recently opened archive files in Ark, the KDE archive manager",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.local/share/ark_recentfiles"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/ark_recentfiles"
     },
     {
      "Name": "Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.var/app /{/home/*,/Users/*}/snap/ark_recentfiles"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/ark_recentfiles"
+    },
+    {
+     "Name": "Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/ark_recentfiles"
     }
    ]
   },
@@ -80,15 +84,15 @@
    "Rules": [
     {
      "Name": "file_lists",
-     "Glob": "/{/home/*,/Users/*}/.aspera/connect/filelists"
+     "Glob": "/{/home/*,/root,/Users/*}/.aspera/connect/filelists"
     },
     {
      "Name": "logs",
-     "Glob": "/{/home/*,/Users/*}/.aspera/connect/var/log"
+     "Glob": "/{/home/*,/root,/Users/*}/.aspera/connect/var/log"
     },
     {
      "Name": "sqlite_database",
-     "Glob": "/{/home/*,/Users/*}/.aspera/connect/var/asperaconnect.data"
+     "Glob": "/{/home/*,/root,/Users/*}/.aspera/connect/var/asperaconnect.data"
     }
    ]
   },
@@ -97,7 +101,7 @@
    "Description": "Collect atftp history files.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.atftp_history"
+     "Glob": "/{/home/*,/root,/Users/*}/.atftp_history"
     }
    ]
   },
@@ -111,7 +115,7 @@
     },
     {
      "Name": "configuration_and_sqlite_database_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Box/Box/data"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Box/Box/data"
     },
     {
      "Name": "log_files",
@@ -119,7 +123,7 @@
     },
     {
      "Name": "log_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Logs/Box/Box"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Logs/Box/Box"
     }
    ]
   },
@@ -129,15 +133,23 @@
    "Rules": [
     {
      "Name": "cache_and_leveldb_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/discord /{/home/*,/Users/*}/.var/app/com.discordapp.Discord /{/home/*,/Users/*}/snap/discord/{*/Cache/*,*/Local Storage/leveldb/*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/discord/{*/Cache/*,*/Local Storage/leveldb/*}"
+    },
+    {
+     "Name": "cache_and_leveldb_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.discordapp.Discord/{*/Cache/*,*/Local Storage/leveldb/*}"
+    },
+    {
+     "Name": "cache_and_leveldb_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/discord/{*/Cache/*,*/Local Storage/leveldb/*}"
     },
     {
      "Name": "cache_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/discord/Cache"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/discord/Cache"
     },
     {
      "Name": "leveldb_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/discord/Local Storage/leveldb"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/discord/Local Storage/leveldb"
     }
    ]
   },
@@ -146,11 +158,15 @@
    "Description": "Collect session data for the Dolphin file manager in the KDE desktop environment. This file contains information about the state of the Dolphin application, such as the currently open directories and their paths and the last accessed locations",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.config/dolphin_dolphin_dolphin"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/dolphin_dolphin_dolphin"
     },
     {
      "Name": "Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.var/app /{/home/*,/Users/*}/snap/dolphin_dolphin_dolphin"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/dolphin_dolphin_dolphin"
+    },
+    {
+     "Name": "Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/dolphin_dolphin_dolphin"
     }
    ]
   },
@@ -159,11 +175,15 @@
    "Description": "Collect the paths to recently opened video files using the Dragon Player",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.config/dragonplayerrc"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/dragonplayerrc"
     },
     {
      "Name": "Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.var/app /{/home/*,/Users/*}/snap/dragonplayerrc"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/dragonplayerrc"
+    },
+    {
+     "Name": "Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/dragonplayerrc"
     }
    ]
   },
@@ -172,7 +192,7 @@
    "Description": "Collect Dropbox Cloud Storage metadata.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.dropbox"
+     "Glob": "/{/home/*,/root,/Users/*}/.dropbox"
     }
    ]
   },
@@ -181,7 +201,7 @@
    "Description": "Collect Facebook Messenger calls, groups, user contacted and messages files.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Messenger/*.db*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Messenger/*.db*"
     }
    ]
   },
@@ -190,11 +210,11 @@
    "Description": "Collect FileZilla XML and sqlite files",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.config/filezilla/{*.xml*,*.sqlite3*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/filezilla/{*.xml*,*.sqlite3*}"
     },
     {
      "Name": "Flatpak_version",
-     "Glob": "/{/home/*,/Users/*}/.var/app/org.filezillaproject.Filezilla/{*.xml*,*.sqlite3*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.filezillaproject.Filezilla/{*.xml*,*.sqlite3*}"
     }
    ]
   },
@@ -203,11 +223,15 @@
    "Description": "Collect metadata about recently opened files in Geany text editor",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.config/geany/session.conf"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/geany/session.conf"
     },
     {
      "Name": "Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.var/app /{/home/*,/Users/*}/snap/*/config/geany/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/*/config/geany/*"
+    },
+    {
+     "Name": "Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/*/config/geany/*"
     }
    ]
   },
@@ -216,11 +240,15 @@
    "Description": "Collect metadata about recently opened files in Gedit text editor",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.local/share/gedit-metadata.xml"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/gedit-metadata.xml"
     },
     {
      "Name": "Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.var/app /{/home/*,/Users/*}/snap/gedit-metadata.xml"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/gedit-metadata.xml"
+    },
+    {
+     "Name": "Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/gedit-metadata.xml"
     }
    ]
   },
@@ -238,11 +266,11 @@
     },
     {
      "Name": "gitconfig_file",
-     "Glob": "/{/home/*,/Users/*}/.gitconfig"
+     "Glob": "/{/home/*,/root,/Users/*}/.gitconfig"
     },
     {
      "Name": "config_git_gitconfig_file",
-     "Glob": "/{/home/*,/Users/*}/.config/git/config"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/git/config"
     }
    ]
   },
@@ -251,11 +279,15 @@
    "Description": "Collect metadata about recently opened files in Gnome Text Editor",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.local/share/session.gvariant"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/session.gvariant"
     },
     {
      "Name": "Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.var/app /{/home/*,/Users/*}/snap/session.gvariant"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/session.gvariant"
+    },
+    {
+     "Name": "Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/session.gvariant"
     }
    ]
   },
@@ -265,19 +297,23 @@
    "Rules": [
     {
      "Name": "the_database_that_contains_information_about_all_of_the_devices_that_have_been_partially_or_completely_backed_to_Google_Drive_or_any_device_that_has_been_connected_to_the_computer_while_Google_Drive_App_was_running_The_database_also_stores_information_about_the_root_folders_synced_to_the_cloud_using_Google_Drive_desktop_app",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Google/DriveFS/root_preference_sqlite.db*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Google/DriveFS/root_preference_sqlite.db*"
     },
     {
      "Name": "the_database_that_contains_information_about_all_of_the_items_root_folders_sub_folders_or_files_synced_to_the_cloud_using_Google_Drive_desktop_app",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Google/DriveFS/*/mirror_sqlite.db*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Google/DriveFS/*/mirror_sqlite.db*"
     },
     {
      "Name": "the_databases_that_contain_information_about_the_items_stored_in_the_cloud_using_Google_Drive_deleted_items_as_well_as_information_related_to_the_user_s_account",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Google/DriveFS/*/metadata_sqlite_db* /Library/Application\\ Support/Google/DriveFS/*/mirror_metadata_sqlite.db*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Google/DriveFS/*/metadata_sqlite_db*"
+    },
+    {
+     "Name": "the_databases_that_contain_information_about_the_items_stored_in_the_cloud_using_Google_Drive_deleted_items_as_well_as_information_related_to_the_user_s_account",
+     "Glob": "/Library/Application Support/Google/DriveFS/*/mirror_metadata_sqlite.db*"
     },
     {
      "Name": "Google_Drive_logs",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Google/DriveFS/Logs"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Google/DriveFS/Logs"
     }
    ]
   },
@@ -287,10 +323,14 @@
    "Rules": [
     {
      "Name": "including_Flatpak_version",
-     "Glob": "/{/home/*,/Users/*}/.googleearth /{/home/*,/Users/*}/snap/*.kml"
+     "Glob": "/{/home/*,/root,/Users/*}/.googleearth/*.kml"
     },
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Google Earth/*.kml"
+     "Name": "including_Flatpak_version",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/*.kml"
+    },
+    {
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Google Earth/*.kml"
     }
    ]
   },
@@ -299,11 +339,15 @@
    "Description": "Collect the paths to recently viewed or edited images using Gwenview image viewer",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.config/gwenviewrc"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/gwenviewrc"
     },
     {
      "Name": "Flatpak_version",
-     "Glob": "/{/home/*,/Users/*}/.var/app /{/home/*,/Users/*}/snap/gwenviewrc"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/gwenviewrc"
+    },
+    {
+     "Name": "Flatpak_version",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/gwenviewrc"
     }
    ]
   },
@@ -313,11 +357,11 @@
    "Rules": [
     {
      "Name": "accounts_information_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/iCloud/Accounts"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/iCloud/Accounts"
     },
     {
      "Name": "local_databases_that_contain_information_about_files_that_have_been_imported_from_the_local_computer_or_synced_remotely_from_the_iCloud",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/CloudDocs/session/db/{client.db*,server.db*}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/CloudDocs/session/db/{client.db*,server.db*}"
     }
    ]
   },
@@ -327,11 +371,11 @@
    "Rules": [
     {
      "Name": "chat_database",
-     "Glob": "/{/home/*,/Users/*}/Library/Messages/chat.db*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Messages/chat.db*"
     },
     {
      "Name": "attachments",
-     "Glob": "/{/home/*,/Users/*}/Library/Messages/Attachments"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Messages/Attachments"
     }
    ]
   },
@@ -340,7 +384,7 @@
    "Description": "iTunes backup directory.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/MobileSync/Backup"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/MobileSync/Backup"
     }
    ]
   },
@@ -349,11 +393,15 @@
    "Description": "Collect metadata about recently opened files in Kwrite and Kate text editors",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.local/share/anonymous.katesession"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/anonymous.katesession"
     },
     {
      "Name": "Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.var/app /{/home/*,/Users/*}/snap/anonymous.katesession"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/anonymous.katesession"
+    },
+    {
+     "Name": "Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/anonymous.katesession"
     }
    ]
   },
@@ -362,7 +410,7 @@
    "Description": "Collect KDE Most Recently Used.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.local/share/RecentDocuments"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/RecentDocuments"
     }
    ]
   },
@@ -371,13 +419,13 @@
    "Description": "Collect less history file. This file is used to store search string.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.lesshst"
+     "Glob": "/{/home/*,/root,/Users/*}/.lesshst"
     },
     {
-     "Glob": "/{/home/*,/Users/*}/.local/state/lesshst"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/state/lesshst"
     },
     {
-     "Glob": "/{/home/*,/Users/*}/.local/share/lesshst"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/lesshst"
     }
    ]
   },
@@ -387,10 +435,18 @@
    "Rules": [
     {
      "Name": "including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/libreoffice /{/home/*,/Users/*}/.var/app/org.libreoffice.LibreOffice /{/home/*,/Users/*}/snap/libreoffice/{recently-used.xbel,registrymodifications.xcu}"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/libreoffice/{recently-used.xbel,registrymodifications.xcu}"
     },
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/LibreOffice/{recently-used.xbel,registrymodifications.xcu}"
+     "Name": "including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.libreoffice.LibreOffice/{recently-used.xbel,registrymodifications.xcu}"
+    },
+    {
+     "Name": "including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/libreoffice/{recently-used.xbel,registrymodifications.xcu}"
+    },
+    {
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/LibreOffice/{recently-used.xbel,registrymodifications.xcu}"
     }
    ]
   },
@@ -399,10 +455,10 @@
    "Description": "Collect Microsoft Office Most Recently Used.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Preferences/com.microsoft.office.plist"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Preferences/com.microsoft.office.plist"
     },
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Containers/com.microsoft.*/Data/Library/Preferences/com.microsoft.*.securebookmarks.plist"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Containers/com.microsoft.*/Data/Library/Preferences/com.microsoft.*.securebookmarks.plist"
     }
    ]
   },
@@ -412,51 +468,99 @@
    "Rules": [
     {
      "Name": "cache_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Microsoft/Microsoft Teams /{/home/*,/Users/*}/.var/app/com.microsoft.Teams /{/home/*,/Users/*}/snap/teams/*/Cache/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Microsoft/Microsoft Teams/*/Cache/*"
+    },
+    {
+     "Name": "cache_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.microsoft.Teams/*/Cache/*"
+    },
+    {
+     "Name": "cache_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/teams/*/Cache/*"
     },
     {
      "Name": "chat_log_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Microsoft/Microsoft Teams /{/home/*,/Users/*}/.var/app/com.microsoft.Teams /{/home/*,/Users/*}/snap/teams/*/IndexedDB/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Microsoft/Microsoft Teams/*/IndexedDB/*"
+    },
+    {
+     "Name": "chat_log_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.microsoft.Teams/*/IndexedDB/*"
+    },
+    {
+     "Name": "chat_log_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/teams/*/IndexedDB/*"
     },
     {
      "Name": "leveldb_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Microsoft/Microsoft Teams /{/home/*,/Users/*}/.var/app/com.microsoft.Teams /{/home/*,/Users/*}/snap/teams/*/Local Storage/leveldb/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Microsoft/Microsoft Teams/*/Local Storage/leveldb/*"
+    },
+    {
+     "Name": "leveldb_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.microsoft.Teams/*/Local Storage/leveldb/*"
+    },
+    {
+     "Name": "leveldb_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/teams/*/Local Storage/leveldb/*"
     },
     {
      "Name": "config_file_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Microsoft/Microsoft Teams /{/home/*,/Users/*}/.var/app/com.microsoft.Teams /{/home/*,/Users/*}/snap/teams/desktop-config.json"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Microsoft/Microsoft Teams/desktop-config.json"
+    },
+    {
+     "Name": "config_file_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.microsoft.Teams/desktop-config.json"
+    },
+    {
+     "Name": "config_file_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/teams/desktop-config.json"
     },
     {
      "Name": "logs_directory_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Microsoft/Microsoft Teams /{/home/*,/Users/*}/.var/app/com.microsoft.Teams /{/home/*,/Users/*}/snap/teams/*/logs/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Microsoft/Microsoft Teams/*/logs/*"
+    },
+    {
+     "Name": "logs_directory_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.microsoft.Teams/*/logs/*"
+    },
+    {
+     "Name": "logs_directory_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/teams/*/logs/*"
     },
     {
      "Name": "log_file_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Microsoft/Microsoft Teams /{/home/*,/Users/*}/.var/app/com.microsoft.Teams /{/home/*,/Users/*}/snap/teams/logs.txt"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Microsoft/Microsoft Teams/logs.txt"
+    },
+    {
+     "Name": "log_file_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.microsoft.Teams/logs.txt"
+    },
+    {
+     "Name": "log_file_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/teams/logs.txt"
     },
     {
      "Name": "cache_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Microsoft/Teams/Cache"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Microsoft/Teams/Cache"
     },
     {
      "Name": "chat_log_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Microsoft/Teams/IndexedDB/*.log"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Microsoft/Teams/IndexedDB/*.log"
     },
     {
      "Name": "leveldb_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Microsoft/Teams/Local Storage/leveldb"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Microsoft/Teams/Local Storage/leveldb"
     },
     {
      "Name": "config_file",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Microsoft/Teams/desktop-config.json"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Microsoft/Teams/desktop-config.json"
     },
     {
      "Name": "logs_directory",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Microsoft/Teams/logs"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Microsoft/Teams/logs"
     },
     {
      "Name": "log_file",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Microsoft/Teams/logs.txt"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Microsoft/Teams/logs.txt"
     }
    ]
   },
@@ -465,7 +569,7 @@
    "Description": "Collect nano history files.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.nano_history"
+     "Glob": "/{/home/*,/root,/Users/*}/.nano_history"
     }
    ]
   },
@@ -475,19 +579,27 @@
    "Rules": [
     {
      "Name": "metadata_related_to_documents_that_have_been_opened_or_interacted_with_using_Okular_a_document_viewer_for_KDE",
-     "Glob": "/{/home/*,/Users/*}/.local/share/*/okular/docdata/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/*/okular/docdata/*"
     },
     {
      "Name": "Okular_configuration_file",
-     "Glob": "/{/home/*,/Users/*}/.config/okularrc"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/okularrc"
     },
     {
      "Name": "metadata_related_to_documents_that_have_been_opened_or_interacted_with_using_Okular_a_document_viewer_for_KDE_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.var/app /{/home/*,/Users/*}/snap/*/okular/docdata/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/*/okular/docdata/*"
+    },
+    {
+     "Name": "metadata_related_to_documents_that_have_been_opened_or_interacted_with_using_Okular_a_document_viewer_for_KDE_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/*/okular/docdata/*"
     },
     {
      "Name": "Okular_configuration_file_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.var/app /{/home/*,/Users/*}/snap/okularrc"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/okularrc"
+    },
+    {
+     "Name": "Okular_configuration_file_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/okularrc"
     }
    ]
   },
@@ -496,7 +608,7 @@
    "Description": "Collect Photos artifacts.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/Pictures/Photos Library.photoslibrary/Photos.sqlite*"
+     "Glob": "/{/home/*,/root,/Users/*}/Pictures/Photos Library.photoslibrary/Photos.sqlite*"
     }
    ]
   },
@@ -505,7 +617,7 @@
    "Description": "Collect php history files.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.php_history"
+     "Glob": "/{/home/*,/root,/Users/*}/.php_history"
     }
    ]
   },
@@ -514,10 +626,10 @@
    "Description": "Collect QNAP Qsync application configuration and log files.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.local/share/QNAP/Qsync"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/QNAP/Qsync"
     },
     {
-     "Glob": "/{/home/*,/Users/*}/.Qsync"
+     "Glob": "/{/home/*,/root,/Users/*}/.Qsync"
     }
    ]
   },
@@ -526,7 +638,7 @@
    "Description": "Collect configuration and log files.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.config/rclone"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/rclone"
     }
    ]
   },
@@ -536,15 +648,15 @@
    "Rules": [
     {
      "Name": "access_logs",
-     "Glob": "/{/home/*,/Users/*}/.local/share/logs/RustDesk"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/logs/RustDesk"
     },
     {
      "Name": "session_recording_files",
-     "Glob": "/{/home/*,/Users/*}/Videos/RustDesk"
+     "Glob": "/{/home/*,/root,/Users/*}/Videos/RustDesk"
     },
     {
      "Name": "access_logs",
-     "Glob": "/{/home/*,/Users/*}/Library/Logs/RustDesk"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Logs/RustDesk"
     }
    ]
   },
@@ -554,43 +666,83 @@
    "Rules": [
     {
      "Name": "cache_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Signal /{/home/*,/Users/*}/.var/app/org.signal.Signal /{/home/*,/Users/*}/snap/signal-desktop/*/Cache/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Signal/*/Cache/*"
+    },
+    {
+     "Name": "cache_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.signal.Signal/*/Cache/*"
+    },
+    {
+     "Name": "cache_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/signal-desktop/*/Cache/*"
     },
     {
      "Name": "attachments_cache_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Signal /{/home/*,/Users/*}/.var/app/org.signal.Signal /{/home/*,/Users/*}/snap/signal-desktop/*/attachments.noindex/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Signal/*/attachments.noindex/*"
+    },
+    {
+     "Name": "attachments_cache_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.signal.Signal/*/attachments.noindex/*"
+    },
+    {
+     "Name": "attachments_cache_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/signal-desktop/*/attachments.noindex/*"
     },
     {
      "Name": "log_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Signal /{/home/*,/Users/*}/.var/app/org.signal.Signal /{/home/*,/Users/*}/snap/signal-desktop/*/logs/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Signal/*/logs/*"
+    },
+    {
+     "Name": "log_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.signal.Signal/*/logs/*"
+    },
+    {
+     "Name": "log_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/signal-desktop/*/logs/*"
     },
     {
      "Name": "config_json_file_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Signal /{/home/*,/Users/*}/.var/app/org.signal.Signal /{/home/*,/Users/*}/snap/signal-desktop/config.json"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Signal/config.json"
+    },
+    {
+     "Name": "config_json_file_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.signal.Signal/config.json"
+    },
+    {
+     "Name": "config_json_file_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/signal-desktop/config.json"
     },
     {
      "Name": "database_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Signal /{/home/*,/Users/*}/.var/app/org.signal.Signal /{/home/*,/Users/*}/snap/signal-desktop/db.sqlite*"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Signal/db.sqlite*"
+    },
+    {
+     "Name": "database_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.signal.Signal/db.sqlite*"
+    },
+    {
+     "Name": "database_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/signal-desktop/db.sqlite*"
     },
     {
      "Name": "cache_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Signal/Cache"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Signal/Cache"
     },
     {
      "Name": "attachments_cache_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Signal/attachments.noindex"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Signal/attachments.noindex"
     },
     {
      "Name": "log_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Signal/logs"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Signal/logs"
     },
     {
      "Name": "config_json_file",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Signal/config.json"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Signal/config.json"
     },
     {
      "Name": "database_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Signal/sql/db.sqlite*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Signal/sql/db.sqlite*"
     }
    ]
   },
@@ -600,19 +752,35 @@
    "Rules": [
     {
      "Name": "database_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/skypeforlinux /{/home/*,/Users/*}/.var/app/com.skype.Client /{/home/*,/Users/*}/snap/skype/*.db*"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/skypeforlinux/*.db*"
+    },
+    {
+     "Name": "database_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.skype.Client/*.db*"
+    },
+    {
+     "Name": "database_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/skype/*.db*"
     },
     {
      "Name": "cache_and_leveldb_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/skypeforlinux /{/home/*,/Users/*}/.var/app/com.skype.Client /{/home/*,/Users/*}/snap/skype/{*/Cache/*,*/Local Storage/leveldb/*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/skypeforlinux/{*/Cache/*,*/Local Storage/leveldb/*}"
+    },
+    {
+     "Name": "cache_and_leveldb_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.skype.Client/{*/Cache/*,*/Local Storage/leveldb/*}"
+    },
+    {
+     "Name": "cache_and_leveldb_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/skype/{*/Cache/*,*/Local Storage/leveldb/*}"
     },
     {
      "Name": "database_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Microsoft/Skype for Desktop/*.db*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Microsoft/Skype for Desktop/*.db*"
     },
     {
      "Name": "cache_and_leveldb_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Microsoft/Skype for Desktop/{*/Cache/*,*/Local Storage/leveldb/*}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Microsoft/Skype for Desktop/{*/Cache/*,*/Local Storage/leveldb/*}"
     }
    ]
   },
@@ -622,59 +790,115 @@
    "Rules": [
     {
      "Name": "cache_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Slack /{/home/*,/Users/*}/.var/app/com.slack.Slack /{/home/*,/Users/*}/snap/slack/*/Cache/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Slack/*/Cache/*"
+    },
+    {
+     "Name": "cache_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.slack.Slack/*/Cache/*"
+    },
+    {
+     "Name": "cache_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/slack/*/Cache/*"
     },
     {
      "Name": "chat_log_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Slack /{/home/*,/Users/*}/.var/app/com.slack.Slack /{/home/*,/Users/*}/snap/slack/*/IndexedDB/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Slack/*/IndexedDB/*"
+    },
+    {
+     "Name": "chat_log_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.slack.Slack/*/IndexedDB/*"
+    },
+    {
+     "Name": "chat_log_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/slack/*/IndexedDB/*"
     },
     {
      "Name": "leveldb_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Slack /{/home/*,/Users/*}/.var/app/com.slack.Slack /{/home/*,/Users/*}/snap/slack/*/Local Storage/leveldb/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Slack/*/Local Storage/leveldb/*"
+    },
+    {
+     "Name": "leveldb_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.slack.Slack/*/Local Storage/leveldb/*"
+    },
+    {
+     "Name": "leveldb_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/slack/*/Local Storage/leveldb/*"
     },
     {
      "Name": "config_file_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Slack /{/home/*,/Users/*}/.var/app/com.slack.Slack /{/home/*,/Users/*}/snap/slack/desktop-config.json"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Slack/desktop-config.json"
+    },
+    {
+     "Name": "config_file_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.slack.Slack/desktop-config.json"
+    },
+    {
+     "Name": "config_file_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/slack/desktop-config.json"
     },
     {
      "Name": "logs_directory_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Slack /{/home/*,/Users/*}/.var/app/com.slack.Slack /{/home/*,/Users/*}/snap/slack/*/logs/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Slack/*/logs/*"
+    },
+    {
+     "Name": "logs_directory_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.slack.Slack/*/logs/*"
+    },
+    {
+     "Name": "logs_directory_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/slack/*/logs/*"
     },
     {
      "Name": "log_file_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Slack /{/home/*,/Users/*}/.var/app/com.slack.Slack /{/home/*,/Users/*}/snap/slack/logs.txt"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Slack/logs.txt"
+    },
+    {
+     "Name": "log_file_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.slack.Slack/logs.txt"
+    },
+    {
+     "Name": "log_file_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/slack/logs.txt"
     },
     {
      "Name": "storage_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Slack /{/home/*,/Users/*}/.var/app/com.slack.Slack /{/home/*,/Users/*}/snap/slack/*/storage/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Slack/*/storage/*"
+    },
+    {
+     "Name": "storage_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.slack.Slack/*/storage/*"
+    },
+    {
+     "Name": "storage_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/slack/*/storage/*"
     },
     {
      "Name": "cache_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Slack/Cache"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Slack/Cache"
     },
     {
      "Name": "chat_log_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Slack/IndexedDB/*.log"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Slack/IndexedDB/*.log"
     },
     {
      "Name": "leveldb_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Slack/Local Storage/leveldb"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Slack/Local Storage/leveldb"
     },
     {
      "Name": "config_file",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Slack/desktop-config.json"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Slack/desktop-config.json"
     },
     {
      "Name": "logs_directory",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Slack/logs"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Slack/logs"
     },
     {
      "Name": "log_file",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Slack/logs.txt"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Slack/logs.txt"
     },
     {
      "Name": "storage_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Slack/storage"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Slack/storage"
     }
    ]
   },
@@ -692,11 +916,15 @@
     },
     {
      "Name": "log_files",
-     "Glob": "/Library/Application Support/Splashtop*/Logs /{/home/*,/Users/*}/Library/Application Support/Splashtop*/Logs"
+     "Glob": "/Library/Application Support/Splashtop*/Logs"
+    },
+    {
+     "Name": "log_files",
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Splashtop*/Logs"
     },
     {
      "Name": "STServerList_file",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Splashtop*/STServerList"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Splashtop*/STServerList"
     },
     {
      "Name": "diagnostic_report_files",
@@ -710,59 +938,63 @@
    "Rules": [
     {
      "Name": "image_resources_of_installed_uninstalled_games",
-     "Glob": "/{/home/*,/Users/*}/.local/share/Steam/appcache/librarycache"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/Steam/appcache/librarycache"
     },
     {
      "Name": "multiple_configuration_files",
-     "Glob": "/{/home/*,/Users/*}/.steam /{/home/*,/Users/*}/.local/share/Steam/*.vdf"
+     "Glob": "/{/home/*,/root,/Users/*}/.steam/*.vdf"
+    },
+    {
+     "Name": "multiple_configuration_files",
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/Steam/*.vdf"
     },
     {
      "Name": "avatar_pictures",
-     "Glob": "/{/home/*,/Users/*}/.local/share/Steam/config/avatarcache"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/Steam/config/avatarcache"
     },
     {
      "Name": "game_icons",
-     "Glob": "/{/home/*,/Users/*}/.local/share/Steam/steam/games"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/Steam/steam/games"
     },
     {
      "Name": "log_files",
-     "Glob": "/{/home/*,/Users/*}/.local/share/Steam/logs"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/Steam/logs"
     },
     {
      "Name": "Steam_browser_files",
-     "Glob": "/{/home/*,/Users/*}/.local/share/Steam/config/htmlcache/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,Web Data*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/Steam/config/htmlcache/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,Web Data*}"
     },
     {
      "Name": "Steam_browser_directories",
-     "Glob": "/{/home/*,/Users/*}/.local/share/Steam/config/htmlcache/{Extensions,File System,Sessions}"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/Steam/config/htmlcache/{Extensions,File System,Sessions}"
     },
     {
      "Name": "image_resources_of_installed_uninstalled_games",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Steam/appcache/librarycache"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Steam/appcache/librarycache"
     },
     {
      "Name": "multiple_configuration_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Steam/*.vdf"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Steam/*.vdf"
     },
     {
      "Name": "avatar_pictures",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Steam/config/avatarcache"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Steam/config/avatarcache"
     },
     {
      "Name": "game_icons",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Steam/steam/games"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Steam/steam/games"
     },
     {
      "Name": "log_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Steam/logs"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Steam/logs"
     },
     {
      "Name": "Steam_browser_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Steam/config/htmlcache/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,Web Data*}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Steam/config/htmlcache/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,Web Data*}"
     },
     {
      "Name": "Steam_browser_directories",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Steam/config/htmlcache/{Extensions,File System,Sessions}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Steam/config/htmlcache/{Extensions,File System,Sessions}"
     }
    ]
   },
@@ -772,19 +1004,19 @@
    "Rules": [
     {
      "Name": "database_and_data_files",
-     "Glob": "/{/home/*,/Users/*}/.SynologyDrive/data"
+     "Glob": "/{/home/*,/root,/Users/*}/.SynologyDrive/data"
     },
     {
      "Name": "log_files",
-     "Glob": "/{/home/*,/Users/*}/.SynologyDrive/log"
+     "Glob": "/{/home/*,/root,/Users/*}/.SynologyDrive/log"
     },
     {
      "Name": "database_and_data_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/SynologyDrive/data"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/SynologyDrive/data"
     },
     {
      "Name": "log_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/SynologyDrive/log"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/SynologyDrive/log"
     }
    ]
   },
@@ -798,27 +1030,27 @@
     },
     {
      "Name": "log_files_from_user_s_home_directory",
-     "Glob": "/{/home/*,/Users/*}/.local/share/teamviewer*/logfiles/*.log"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/teamviewer*/logfiles/*.log"
     },
     {
      "Name": "sqlite3_database_storing_cache_about_TeamViewer_chat",
-     "Glob": "/{/home/*,/Users/*}/.local/share/teamviewer*/tvchatfilecache.db*"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/teamviewer*/tvchatfilecache.db*"
     },
     {
      "Name": "sqlite3_database_storing_TeamViewer_print_jobs",
-     "Glob": "/{/home/*,/Users/*}/.local/share/teamviewer*/tvprint.db*"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/teamviewer*/tvprint.db*"
     },
     {
      "Name": "network_and_connections_logs",
-     "Glob": "/{/home/*,/Users/*}/Library/Logs/TeamViewer/{Connections_incoming.txt,install_teamviewerd.log,signaturekey.log,TeamViewer*_Logfile.log,TV*Install.log,TV*Network.log}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Logs/TeamViewer/{Connections_incoming.txt,install_teamviewerd.log,signaturekey.log,TeamViewer*_Logfile.log,TV*Install.log,TV*Network.log}"
     },
     {
      "Name": "sqlite3_database_storing_cache_about_TeamViewer_chat",
-     "Glob": "/{/home/*,/Users/*}/Library/Caches/TeamViewer/tvchatfilecache.db*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Caches/TeamViewer/tvchatfilecache.db*"
     },
     {
      "Name": "sqlite3_database_storing_TeamViewer_print_jobs",
-     "Glob": "/{/home/*,/Users/*}/Library/Caches/TeamViewer/tvprint.db*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Caches/TeamViewer/tvprint.db*"
     }
    ]
   },
@@ -828,10 +1060,18 @@
    "Rules": [
     {
      "Name": "including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.local/share/TelegramDesktop /{/home/*,/Users/*}/.var/app/org.telegram.desktop /{/home/*,/Users/*}/snap/telegram-desktop/log.txt"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/TelegramDesktop/log.txt"
     },
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Telegram Desktop/log.txt"
+     "Name": "including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.telegram.desktop/log.txt"
+    },
+    {
+     "Name": "including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/telegram-desktop/log.txt"
+    },
+    {
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Telegram Desktop/log.txt"
     }
    ]
   },
@@ -841,7 +1081,7 @@
    "Rules": [
     {
      "Name": "client_logs_and_configuration_files",
-     "Glob": "/{/home/*,/Users/*}/.thinlinc"
+     "Glob": "/{/home/*,/root,/Users/*}/.thinlinc"
     },
     {
      "Name": "VSM_server_agent_and_Web_Administration_Interface_logs",
@@ -863,27 +1103,51 @@
    "Rules": [
     {
      "Name": "configuration_and_preference_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.thunderbird /{/home/*,/Users/*}/.var/app/org.mozilla.Thunderbird /{/home/*,/Users/*}/snap/thunderbird/{*.ini,InstallTime*,logins.json,prefs.js}"
+     "Glob": "/{/home/*,/root,/Users/*}/.thunderbird/{*.ini,InstallTime*,logins.json,prefs.js}"
+    },
+    {
+     "Name": "configuration_and_preference_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.mozilla.Thunderbird/{*.ini,InstallTime*,logins.json,prefs.js}"
+    },
+    {
+     "Name": "configuration_and_preference_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/thunderbird/{*.ini,InstallTime*,logins.json,prefs.js}"
     },
     {
      "Name": "sqlite_database_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.thunderbird /{/home/*,/Users/*}/.var/app/org.mozilla.Thunderbird /{/home/*,/Users/*}/snap/thunderbird/{abook.sqlite*,global-messages-db.sqlite*,places.sqlite*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.thunderbird/{abook.sqlite*,global-messages-db.sqlite*,places.sqlite*}"
+    },
+    {
+     "Name": "sqlite_database_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.mozilla.Thunderbird/{abook.sqlite*,global-messages-db.sqlite*,places.sqlite*}"
+    },
+    {
+     "Name": "sqlite_database_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/thunderbird/{abook.sqlite*,global-messages-db.sqlite*,places.sqlite*}"
     },
     {
      "Name": "Attachments_ImapMail_and_Mail_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.thunderbird /{/home/*,/Users/*}/.var/app/org.mozilla.Thunderbird /{/home/*,/Users/*}/snap/thunderbird/{*/Attachments/*,*/ImapMail/*,*/Mail/*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.thunderbird/{*/Attachments/*,*/ImapMail/*,*/Mail/*}"
+    },
+    {
+     "Name": "Attachments_ImapMail_and_Mail_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.mozilla.Thunderbird/{*/Attachments/*,*/ImapMail/*,*/Mail/*}"
+    },
+    {
+     "Name": "Attachments_ImapMail_and_Mail_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/thunderbird/{*/Attachments/*,*/ImapMail/*,*/Mail/*}"
     },
     {
      "Name": "configuration_and_preference_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Thunderbird/{*.ini,InstallTime*,logins.json,prefs.js}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Thunderbird/{*.ini,InstallTime*,logins.json,prefs.js}"
     },
     {
      "Name": "sqlite_database_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Thunderbird/{abook.sqlite*,global-messages-db.sqlite*,places.sqlite*}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Thunderbird/{abook.sqlite*,global-messages-db.sqlite*,places.sqlite*}"
     },
     {
      "Name": "Attachments_ImapMail_and_Mail_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Thunderbird/{*/Attachments/*,*/ImapMail/*,*/Mail/*}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Thunderbird/{*/Attachments/*,*/ImapMail/*,*/Mail/*}"
     }
    ]
   },
@@ -893,27 +1157,51 @@
    "Rules": [
     {
      "Name": "database_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.ViberPC /{/home/*,/Users/*}/.var/app/com.viber.Viber /{/home/*,/Users/*}/snap/viber/{config.db*,viber.db*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.ViberPC/{config.db*,viber.db*}"
+    },
+    {
+     "Name": "database_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.viber.Viber/{config.db*,viber.db*}"
+    },
+    {
+     "Name": "database_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/viber/{config.db*,viber.db*}"
     },
     {
      "Name": "avatar_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.ViberPC /{/home/*,/Users/*}/.var/app/com.viber.Viber /{/home/*,/Users/*}/snap/viber/*/Avatars/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.ViberPC/*/Avatars/*"
+    },
+    {
+     "Name": "avatar_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.viber.Viber/*/Avatars/*"
+    },
+    {
+     "Name": "avatar_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/viber/*/Avatars/*"
     },
     {
      "Name": "thumbnails_files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.ViberPC /{/home/*,/Users/*}/.var/app/com.viber.Viber /{/home/*,/Users/*}/snap/viber/*/Thumbnails/*"
+     "Glob": "/{/home/*,/root,/Users/*}/.ViberPC/*/Thumbnails/*"
+    },
+    {
+     "Name": "thumbnails_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.viber.Viber/*/Thumbnails/*"
+    },
+    {
+     "Name": "thumbnails_files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/viber/*/Thumbnails/*"
     },
     {
      "Name": "database_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/ViberPC/{config.db*,viber.db*}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/ViberPC/{config.db*,viber.db*}"
     },
     {
      "Name": "avatar_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/ViberPC/*/Avatars/*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/ViberPC/*/Avatars/*"
     },
     {
      "Name": "thumbnails_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/ViberPC/*/Thumbnails/*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/ViberPC/*/Thumbnails/*"
     }
    ]
   },
@@ -922,7 +1210,7 @@
    "Description": "Collect vim info file. This file is used to store command line, search string, input-line, marks, substitute patterns history and more.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.viminfo"
+     "Glob": "/{/home/*,/root,/Users/*}/.viminfo"
     }
    ]
   },
@@ -931,7 +1219,13 @@
    "Description": "Collect VLC configuration file which contains the list of recently opened files.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.config/vlc /{/home/*,/Users/*}/.var/app/org.videolan.VLC /{/home/*,/Users/*}/snap/vlc/vlc-qt-interface.conf"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/vlc/vlc-qt-interface.conf"
+    },
+    {
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.videolan.VLC/vlc-qt-interface.conf"
+    },
+    {
+     "Glob": "/{/home/*,/root,/Users/*}/snap/vlc/vlc-qt-interface.conf"
     }
    ]
   },
@@ -940,7 +1234,7 @@
    "Description": "Collect wget hsts file. This file is used to store the HSTS cache for the wget utility.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.wget-hsts"
+     "Glob": "/{/home/*,/root,/Users/*}/.wget-hsts"
     }
    ]
   },
@@ -950,15 +1244,15 @@
    "Rules": [
     {
      "Name": "cache_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/WhatsApp/Cache"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/WhatsApp/Cache"
     },
     {
      "Name": "leveldb_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/WhatsApp/Local Storage/leveldb"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/WhatsApp/Local Storage/leveldb"
     },
     {
      "Name": "Desktop_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Group Containers/group.net.whatsapp.WhatsApp.shared"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Group Containers/group.net.whatsapp.WhatsApp.shared"
     }
    ]
   },
@@ -968,10 +1262,18 @@
    "Rules": [
     {
      "Name": "including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/Kingsoft /{/home/*,/Users/*}/.var/app/com.wps.Office /{/home/*,/Users/*}/snap/wps-office/{Office.conf,recently-used.xbel,workarea.cfg}"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/Kingsoft/{Office.conf,recently-used.xbel,workarea.cfg}"
     },
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Group Containers/*.wpsoffice/recentlocalfile.xml"
+     "Name": "including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.wps.Office/{Office.conf,recently-used.xbel,workarea.cfg}"
+    },
+    {
+     "Name": "including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/wps-office/{Office.conf,recently-used.xbel,workarea.cfg}"
+    },
+    {
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Group Containers/*.wpsoffice/recentlocalfile.xml"
     }
    ]
   },
@@ -981,19 +1283,35 @@
    "Rules": [
     {
      "Name": "files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/BraveSoftware/Brave-Browser /{/home/*,/Users/*}/.var/app/com.brave.Browser /{/home/*,/Users/*}/snap/brave/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/BraveSoftware/Brave-Browser/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+    },
+    {
+     "Name": "files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.brave.Browser/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+    },
+    {
+     "Name": "files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/brave/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
     },
     {
      "Name": "directories_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/BraveSoftware/Brave-Browser /{/home/*,/Users/*}/.var/app/com.brave.Browser /{/home/*,/Users/*}/snap/brave/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/BraveSoftware/Brave-Browser/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+    },
+    {
+     "Name": "directories_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.brave.Browser/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+    },
+    {
+     "Name": "directories_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/brave/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
     },
     {
      "Name": "files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/BraveSoftware/Brave-Browser/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/BraveSoftware/Brave-Browser/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
     },
     {
      "Name": "directories",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/BraveSoftware/Brave-Browser/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/BraveSoftware/Brave-Browser/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
     }
    ]
   },
@@ -1003,75 +1321,119 @@
    "Rules": [
     {
      "Name": "Brave_browser_cache_directory_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.cache/BraveSoftware/Brave-Browser /{/home/*,/Users/*}/.var/app/com.brave.Browser/cache/BraveSoftware/Brave-Browser /{/home/*,/Users/*}/snap/brave/common/.cache/BraveSoftware/Brave-Browser"
+     "Glob": "/{/home/*,/root,/Users/*}/.cache/BraveSoftware/Brave-Browser"
+    },
+    {
+     "Name": "Brave_browser_cache_directory_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.brave.Browser/cache/BraveSoftware/Brave-Browser"
+    },
+    {
+     "Name": "Brave_browser_cache_directory_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/brave/common/.cache/BraveSoftware/Brave-Browser"
     },
     {
      "Name": "Brave_browser_cache_directory",
-     "Glob": "/{/home/*,/Users/*}/Library/Caches/BraveSoftware/Brave-Browser"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Caches/BraveSoftware/Brave-Browser"
     },
     {
      "Name": "Chrome_browser_cache_directory_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.cache/google-chrome /{/home/*,/Users/*}/.var/app/com.google.Chrome/cache/google-chrome /{/home/*,/Users/*}/Library/Caches/Google/Chrome"
+     "Glob": "/{/home/*,/root,/Users/*}/.cache/google-chrome"
+    },
+    {
+     "Name": "Chrome_browser_cache_directory_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.google.Chrome/cache/google-chrome"
+    },
+    {
+     "Name": "Chrome_browser_cache_directory_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Caches/Google/Chrome"
     },
     {
      "Name": "Chromium_browser_cache_directory_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.var/app/org.chromium.Chromium/cache/chromium /{/home/*,/Users/*}/snap/chromium/common/chromium/Default/Cache"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.chromium.Chromium/cache/chromium"
+    },
+    {
+     "Name": "Chromium_browser_cache_directory_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/chromium/common/chromium/Default/Cache"
     },
     {
      "Name": "Edge_browser_cache_directory_including_Flatpak_version",
-     "Glob": "/{/home/*,/Users/*}/.cache/microsoft-edge /{/home/*,/Users/*}/.var/app/com.microsoft.Edge/cache/microsoft-edge"
+     "Glob": "/{/home/*,/root,/Users/*}/.cache/microsoft-edge"
+    },
+    {
+     "Name": "Edge_browser_cache_directory_including_Flatpak_version",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.microsoft.Edge/cache/microsoft-edge"
     },
     {
      "Name": "Edge_browser_cache_directory",
-     "Glob": "/{/home/*,/Users/*}/Library/Caches/Microsoft Edge"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Caches/Microsoft Edge"
     },
     {
      "Name": "Firefox_browser_cache_directory",
-     "Glob": "/{/home/*,/Users/*}/.cache/mozilla/firefox"
+     "Glob": "/{/home/*,/root,/Users/*}/.cache/mozilla/firefox"
     },
     {
      "Name": "Firefox_browser_cache_directory_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.var/app/org.mozilla.firefox/cache/mozilla/firefox /{/home/*,/Users/*}/snap/firefox/common/.cache/mozilla/firefox"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.mozilla.firefox/cache/mozilla/firefox"
+    },
+    {
+     "Name": "Firefox_browser_cache_directory_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/firefox/common/.cache/mozilla/firefox"
     },
     {
      "Name": "Firefox_browser_cache_directory",
-     "Glob": "/{/home/*,/Users/*}/Library/Caches/Firefox"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Caches/Firefox"
     },
     {
      "Name": "Konqueror_browser_cache_directory",
-     "Glob": "/{/home/*,/Users/*}/.cache/kioexec"
+     "Glob": "/{/home/*,/root,/Users/*}/.cache/kioexec"
     },
     {
      "Name": "Konqueror_browser_cache_directory",
-     "Glob": "/{/home/*,/Users/*}/.cache/konqueror"
+     "Glob": "/{/home/*,/root,/Users/*}/.cache/konqueror"
     },
     {
      "Name": "Konqueror_browser_cache_directory",
-     "Glob": "/{/home/*,/Users/*}/.kde/share/apps/konqueror/cache"
+     "Glob": "/{/home/*,/root,/Users/*}/.kde/share/apps/konqueror/cache"
     },
     {
      "Name": "Opera_browser_cache_directory_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.cache/opera /{/home/*,/Users/*}/.var/app/com.opera.Opera/cache/opera /{/home/*,/Users/*}/snap/opera/common/.cache/opera"
+     "Glob": "/{/home/*,/root,/Users/*}/.cache/opera"
+    },
+    {
+     "Name": "Opera_browser_cache_directory_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.opera.Opera/cache/opera"
+    },
+    {
+     "Name": "Opera_browser_cache_directory_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/opera/common/.cache/opera"
     },
     {
      "Name": "Opera_browser_cache_directory",
-     "Glob": "/{/home/*,/Users/*}/Library/Caches/com.operasoftware.Opera"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Caches/com.operasoftware.Opera"
     },
     {
      "Name": "Safari_browser_cache_directory",
-     "Glob": "/{/home/*,/Users/*}/Library/Caches/com.apple.Safari"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Caches/com.apple.Safari"
     },
     {
      "Name": "Safari_browser_cache_directory",
-     "Glob": "/{/home/*,/Users/*}/Library/Containers/com.apple.Safari/Data/Library/Caches/com.apple.Safari"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Containers/com.apple.Safari/Data/Library/Caches/com.apple.Safari"
     },
     {
      "Name": "Vivaldi_browser_cache_directory_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.cache/vivaldi /{/home/*,/Users/*}/.var/app/com.vivaldi.Vivaldi/cache/vivaldi /{/home/*,/Users/*}/snap/vivaldi/common/.cache/vivaldi"
+     "Glob": "/{/home/*,/root,/Users/*}/.cache/vivaldi"
+    },
+    {
+     "Name": "Vivaldi_browser_cache_directory_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.vivaldi.Vivaldi/cache/vivaldi"
+    },
+    {
+     "Name": "Vivaldi_browser_cache_directory_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/vivaldi/common/.cache/vivaldi"
     },
     {
      "Name": "Vivaldi_browser_cache_directory",
-     "Glob": "/{/home/*,/Users/*}/Library/Caches/Vivaldi"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Caches/Vivaldi"
     }
    ]
   },
@@ -1081,19 +1443,27 @@
    "Rules": [
     {
      "Name": "files_including_Flatpak_version",
-     "Glob": "/{/home/*,/Users/*}/.config/google-chrome /{/home/*,/Users/*}/.var/app/com.google.Chrome/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/google-chrome/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+    },
+    {
+     "Name": "files_including_Flatpak_version",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.google.Chrome/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
     },
     {
      "Name": "directories_including_Flatpak_version",
-     "Glob": "/{/home/*,/Users/*}/.config/google-chrome /{/home/*,/Users/*}/.var/app/com.google.Chrome/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/google-chrome/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+    },
+    {
+     "Name": "directories_including_Flatpak_version",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.google.Chrome/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
     },
     {
      "Name": "files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Google/Chrome/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Google/Chrome/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
     },
     {
      "Name": "directories",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Google/Chrome/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Google/Chrome/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
     }
    ]
   },
@@ -1103,11 +1473,19 @@
    "Rules": [
     {
      "Name": "files_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.var/app/org.chromium.Chromium /{/home/*,/Users/*}/snap/chromium/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.chromium.Chromium/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+    },
+    {
+     "Name": "files_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/chromium/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
     },
     {
      "Name": "directories_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.var/app/org.chromium.Chromium /{/home/*,/Users/*}/snap/chromium/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.chromium.Chromium/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+    },
+    {
+     "Name": "directories_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/chromium/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
     }
    ]
   },
@@ -1117,19 +1495,27 @@
    "Rules": [
     {
      "Name": "files_including_Flatpak_version",
-     "Glob": "/{/home/*,/Users/*}/.config/microsoft-edge /{/home/*,/Users/*}/.var/app/com.microsoft.Edge/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/microsoft-edge/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+    },
+    {
+     "Name": "files_including_Flatpak_version",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.microsoft.Edge/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
     },
     {
      "Name": "directories_including_Flatpak_version",
-     "Glob": "/{/home/*,/Users/*}/.config/microsoft-edge /{/home/*,/Users/*}/.var/app/com.microsoft.Edge/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/microsoft-edge/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+    },
+    {
+     "Name": "directories_including_Flatpak_version",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.microsoft.Edge/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
     },
     {
      "Name": "files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Microsoft Edge/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Microsoft Edge/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
     },
     {
      "Name": "directories",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Microsoft Edge/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Microsoft Edge/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
     }
    ]
   },
@@ -1139,27 +1525,35 @@
    "Rules": [
     {
      "Name": "files",
-     "Glob": "/{/home/*,/Users/*}/.mozilla/firefox/{addons.*,bookmarks.sqlite*,cookies.sqlite*,downloads.rdf,downloads.sqlite*,extensions.json,favicons.sqlite*,firefox_cookies.sqlite*,formhistory.sqlite*,key*.db,logins.json,permissions.sqlite*,places.sqlite*,prefs.js,protections.sqlite*,search.sqlite*,signon*.*,signons.sqlite*,storage-sync*.sqlite*,webappstore.sqlite*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.mozilla/firefox/{addons.*,bookmarks.sqlite*,cookies.sqlite*,downloads.rdf,downloads.sqlite*,extensions.json,favicons.sqlite*,firefox_cookies.sqlite*,formhistory.sqlite*,key*.db,logins.json,permissions.sqlite*,places.sqlite*,prefs.js,protections.sqlite*,search.sqlite*,signon*.*,signons.sqlite*,storage-sync*.sqlite*,webappstore.sqlite*}"
     },
     {
      "Name": "directories",
-     "Glob": "/{/home/*,/Users/*}/.mozilla/firefox/{bookmarkbackups,sessionstore*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.mozilla/firefox/{bookmarkbackups,sessionstore*}"
     },
     {
      "Name": "files_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.var/app/org.mozilla.firefox /{/home/*,/Users/*}/snap/firefox/{addons.*,bookmarks.sqlite*,cookies.sqlite*,downloads.sqlite*,extensions.json,favicons.sqlite*,firefox_cookies.sqlite*,formhistory.sqlite*,key*.db,logins.json,permissions.sqlite*,places.sqlite*,prefs.js,protections.sqlite*,search.sqlite*,signon*.*,signons.sqlite*,storage-sync*.sqlite*,webappstore.sqlite*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.mozilla.firefox/{addons.*,bookmarks.sqlite*,cookies.sqlite*,downloads.sqlite*,extensions.json,favicons.sqlite*,firefox_cookies.sqlite*,formhistory.sqlite*,key*.db,logins.json,permissions.sqlite*,places.sqlite*,prefs.js,protections.sqlite*,search.sqlite*,signon*.*,signons.sqlite*,storage-sync*.sqlite*,webappstore.sqlite*}"
+    },
+    {
+     "Name": "files_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/firefox/{addons.*,bookmarks.sqlite*,cookies.sqlite*,downloads.sqlite*,extensions.json,favicons.sqlite*,firefox_cookies.sqlite*,formhistory.sqlite*,key*.db,logins.json,permissions.sqlite*,places.sqlite*,prefs.js,protections.sqlite*,search.sqlite*,signon*.*,signons.sqlite*,storage-sync*.sqlite*,webappstore.sqlite*}"
     },
     {
      "Name": "directories_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.var/app/org.mozilla.firefox /{/home/*,/Users/*}/snap/firefox/{bookmarkbackups,sessionstore*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/org.mozilla.firefox/{bookmarkbackups,sessionstore*}"
+    },
+    {
+     "Name": "directories_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/firefox/{bookmarkbackups,sessionstore*}"
     },
     {
      "Name": "files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Firefox/{addons.*,bookmarks.sqlite*,cookies.sqlite*,downloads.sqlite*,extensions.json,favicons.sqlite*,firefox_cookies.sqlite*,formhistory.sqlite*,key*.db,logins.json,permissions.sqlite*,places.sqlite*,prefs.js,protections.sqlite*,search.sqlite*,signon*.*,signons.sqlite*,storage-sync*.sqlite*,webappstore.sqlite*}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Firefox/{addons.*,bookmarks.sqlite*,cookies.sqlite*,downloads.sqlite*,extensions.json,favicons.sqlite*,firefox_cookies.sqlite*,formhistory.sqlite*,key*.db,logins.json,permissions.sqlite*,places.sqlite*,prefs.js,protections.sqlite*,search.sqlite*,signon*.*,signons.sqlite*,storage-sync*.sqlite*,webappstore.sqlite*}"
     },
     {
      "Name": "directories",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Firefox/{bookmarkbackups,sessionstore*}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Firefox/{bookmarkbackups,sessionstore*}"
     }
    ]
   },
@@ -1169,27 +1563,27 @@
    "Rules": [
     {
      "Name": "browser_files",
-     "Glob": "/{/home/*,/Users/*}/.local/share/konqueror/{bookmarks.xml,closeditems_saved,cookies*,extensions*,konq_history*,Network Persistent State,user_prefs.json,Visited Links}"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/konqueror/{bookmarks.xml,closeditems_saved,cookies*,extensions*,konq_history*,Network Persistent State,user_prefs.json,Visited Links}"
     },
     {
      "Name": "browser_directories",
-     "Glob": "/{/home/*,/Users/*}/.local/share/konqueror/{Local Storage,Session Storage,sessions}"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/konqueror/{Local Storage,Session Storage,sessions}"
     },
     {
      "Name": "browser_files",
-     "Glob": "/{/home/*,/Users/*}/.kde/share/apps/konqueror/{addons.*,bookmarks.xml,cookies*,konq_history*,extensions*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.kde/share/apps/konqueror/{addons.*,bookmarks.xml,cookies*,konq_history*,extensions*}"
     },
     {
      "Name": "browser_directories",
-     "Glob": "/{/home/*,/Users/*}/.kde/share/apps/konqueror/{bookmarkbackups,sessionstore*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.kde/share/apps/konqueror/{bookmarkbackups,sessionstore*}"
     },
     {
      "Name": "cookies",
-     "Glob": "/{/home/*,/Users/*}/.kde/share/apps/kcookiejar"
+     "Glob": "/{/home/*,/root,/Users/*}/.kde/share/apps/kcookiejar"
     },
     {
      "Name": "config_file",
-     "Glob": "/{/home/*,/Users/*}/.kde/share/config/konquerorrc"
+     "Glob": "/{/home/*,/root,/Users/*}/.kde/share/config/konquerorrc"
     }
    ]
   },
@@ -1199,19 +1593,35 @@
    "Rules": [
     {
      "Name": "files_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/opera /{/home/*,/Users/*}/.var/app/com.opera.Opera /{/home/*,/Users/*}/snap/opera/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/opera/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+    },
+    {
+     "Name": "files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.opera.Opera/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+    },
+    {
+     "Name": "files_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/opera/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
     },
     {
      "Name": "directories_including_Flatpak_and_Snap_versions",
-     "Glob": "/{/home/*,/Users/*}/.config/opera /{/home/*,/Users/*}/.var/app/com.opera.Opera /{/home/*,/Users/*}/snap/opera/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/opera/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+    },
+    {
+     "Name": "directories_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.opera.Opera/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+    },
+    {
+     "Name": "directories_including_Flatpak_and_Snap_versions",
+     "Glob": "/{/home/*,/root,/Users/*}/snap/opera/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
     },
     {
      "Name": "files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/*Opera/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/*Opera/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
     },
     {
      "Name": "directories",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/*Opera/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/*Opera/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
     }
    ]
   },
@@ -1221,19 +1631,19 @@
    "Rules": [
     {
      "Name": "browser_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Safari*/{AutoFillCorrections*,AutoFillQuirks.plist,AutomaticBookmarksBackup.html,Bookmarks.plist,CloudAutoFillCorrections*,CloudExtensions.db*,CloudTabs*,ContentBlockerStatistics*,Cookies.plist,Downloads.plist,Extensions.plist,History*,LastSession.plist,PerSitePreferences*,RecentlyClosedTabs.plist,SafariTabs.db*,TopSites.plist}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Safari*/{AutoFillCorrections*,AutoFillQuirks.plist,AutomaticBookmarksBackup.html,Bookmarks.plist,CloudAutoFillCorrections*,CloudExtensions.db*,CloudTabs*,ContentBlockerStatistics*,Cookies.plist,Downloads.plist,Extensions.plist,History*,LastSession.plist,PerSitePreferences*,RecentlyClosedTabs.plist,SafariTabs.db*,TopSites.plist}"
     },
     {
      "Name": "browser_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Containers/com.apple.Safari*/Data/Library/Safari*/{AutoFillCorrections*,AutoFillQuirks.plist,AutomaticBookmarksBackup.html,Bookmarks.plist,com.apple.Safari.plist,CloudAutoFillCorrections*,CloudExtensions.db*,CloudTabs*,ContentBlockerStatistics*,Cookies.plist,Downloads.plist,Extensions.plist,History*,LastSession.plist,PerSitePreferences*,RecentlyClosedTabs.plist,SafariTabs.db*,TopSites.plist}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Containers/com.apple.Safari*/Data/Library/Safari*/{AutoFillCorrections*,AutoFillQuirks.plist,AutomaticBookmarksBackup.html,Bookmarks.plist,com.apple.Safari.plist,CloudAutoFillCorrections*,CloudExtensions.db*,CloudTabs*,ContentBlockerStatistics*,Cookies.plist,Downloads.plist,Extensions.plist,History*,LastSession.plist,PerSitePreferences*,RecentlyClosedTabs.plist,SafariTabs.db*,TopSites.plist}"
     },
     {
      "Name": "browser_directories",
-     "Glob": "/{/home/*,/Users/*}/Library/Safari*/{Favicon Cache,Form Values}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Safari*/{Favicon Cache,Form Values}"
     },
     {
      "Name": "cookies_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Cookies"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Cookies"
     }
    ]
   },
@@ -1243,19 +1653,27 @@
    "Rules": [
     {
      "Name": "files_including_Flatpak_version",
-     "Glob": "/{/home/*,/Users/*}/.config/vivaldi /{/home/*,/Users/*}/.var/app/com.vivaldi.Vivaldi/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/vivaldi/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+    },
+    {
+     "Name": "files_including_Flatpak_version",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.vivaldi.Vivaldi/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
     },
     {
      "Name": "directories_including_Flatpak_version",
-     "Glob": "/{/home/*,/Users/*}/.config/vivaldi /{/home/*,/Users/*}/.var/app/com.vivaldi.Vivaldi/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/vivaldi/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+    },
+    {
+     "Name": "directories_including_Flatpak_version",
+     "Glob": "/{/home/*,/root,/Users/*}/.var/app/com.vivaldi.Vivaldi/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
     },
     {
      "Name": "files",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Vivaldi/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Vivaldi/{Bookmarks*,Cookies*,DownloadMetadata,Extension Cookies*,Favicons*,History*,Login Data*,Media History*,Network Action Predictor*,Network Persistent State,Preferences,QuotaManager*,Reporting and NEL*,SecurePreferences,Shortcuts*,SyncData.sqlite3,Top Sites*,Trust Tokens*,Visited Links,WebAssistDatabase*,Web Data*}"
     },
     {
      "Name": "directories",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Vivaldi/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Vivaldi/{Extensions,File System,IndexedDB,Local Storage,Sessions}"
     }
    ]
   },
@@ -1276,7 +1694,13 @@
      "Glob": "/var/log/{access_log*,access.log*,error_log*,error.log*}"
     },
     {
-     "Glob": "/var/log/apache /var/log/apache2 /var/log/httpd/*"
+     "Glob": "/var/log/apache/*"
+    },
+    {
+     "Glob": "/var/log/apache2/*"
+    },
+    {
+     "Glob": "/var/log/httpd/*"
     }
    ]
   },
@@ -1295,7 +1719,11 @@
    "Rules": [
     {
      "Name": "fseventsd_system_logs",
-     "Glob": "/.fseventsd /System/Volumes/*/.fseventsd/*"
+     "Glob": "/.fseventsd/*"
+    },
+    {
+     "Name": "fseventsd_system_logs",
+     "Glob": "/System/Volumes/*/.fseventsd/*"
     },
     {
      "Name": "system_logs",
@@ -1303,7 +1731,7 @@
     },
     {
      "Name": "user_applications_logs",
-     "Glob": "/{/home/*,/Users/*}/Library/Logs/*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Logs/*"
     },
     {
      "Name": "auditd_logs",
@@ -1329,7 +1757,15 @@
     },
     {
      "Name": "Apple_System_Logs_ASL_files",
-     "Glob": "/private/var/log/asl.db /private/var/log/asl.log /private/var/log/asl/*/*"
+     "Glob": "/private/var/log/asl.db/*"
+    },
+    {
+     "Name": "Apple_System_Logs_ASL_files",
+     "Glob": "/private/var/log/asl.log/*"
+    },
+    {
+     "Name": "Apple_System_Logs_ASL_files",
+     "Glob": "/private/var/log/asl/*/*"
     }
    ]
   },
@@ -1477,11 +1913,23 @@
     },
     {
      "Name": "fo_plist_from_installed_applications",
-     "Glob": "/Applications /Library /opt/*/Contents/Info.plist"
+     "Glob": "/Applications/*/Contents/Info.plist"
     },
     {
      "Name": "fo_plist_from_installed_applications",
-     "Glob": "/{/home/*,/Users/*}/Applications /{/home/*,/Users/*}/Library/*/Contents/Info.plist"
+     "Glob": "/Library/*/Contents/Info.plist"
+    },
+    {
+     "Name": "fo_plist_from_installed_applications",
+     "Glob": "/opt/*/Contents/Info.plist"
+    },
+    {
+     "Name": "fo_plist_from_installed_applications",
+     "Glob": "/{/home/*,/root,/Users/*}/Applications/*/Contents/Info.plist"
+    },
+    {
+     "Name": "fo_plist_from_installed_applications",
+     "Glob": "/{/home/*,/root,/Users/*}/Library/*/Contents/Info.plist"
     }
    ]
   },
@@ -1495,7 +1943,11 @@
     },
     {
      "Name": "package_table_of_contents_files_including_NetBSD_10_and_later",
-     "Glob": "/var/db/pkg /usr/pkg/pkgdb/*/+CONTENTS"
+     "Glob": "/var/db/pkg/*/+CONTENTS"
+    },
+    {
+     "Name": "package_table_of_contents_files_including_NetBSD_10_and_later",
+     "Glob": "/usr/pkg/pkgdb/*/+CONTENTS"
     },
     {
      "Name": "package_table_of_contents_files",
@@ -1522,7 +1974,7 @@
    "Description": "Collect shell config files.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/{.*_aliases,.*_login,.*_logout,.*_profile,.*rc,.aliases,.cshdirs,.ksh,.login,.logout,.profile,.tcsh,.zlogin,.zlogout,.zprofile,.zshenv}"
+     "Glob": "/{/home/*,/root,/Users/*}/{.*_aliases,.*_login,.*_logout,.*_profile,.*rc,.aliases,.cshdirs,.ksh,.login,.logout,.profile,.tcsh,.zlogin,.zlogout,.zprofile,.zshenv}"
     }
    ]
   },
@@ -1531,7 +1983,7 @@
    "Description": "Collect shell history files.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/{.*_history,.*history,.cosh_history,.dash_history,.esh_history,.lesshst,.nash_history,.sash_history,.scsh_history,.xonsh_history,.zhistory,*.historynew,fish_history}"
+     "Glob": "/{/home/*,/root,/Users/*}/{.*_history,.*history,.cosh_history,.dash_history,.esh_history,.lesshst,.nash_history,.sash_history,.scsh_history,.xonsh_history,.zhistory,*.historynew,fish_history}"
     }
    ]
   },
@@ -1540,7 +1992,7 @@
    "Description": "Collect shell sessions files.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/{*.session,*.sessions,.*_sessions}"
+     "Glob": "/{/home/*,/root,/Users/*}/{*.session,*.sessions,.*_sessions}"
     }
    ]
   },
@@ -1549,7 +2001,7 @@
    "Description": "Collect authorized_keys files.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.ssh/authorized_keys*"
+     "Glob": "/{/home/*,/root,/Users/*}/.ssh/authorized_keys*"
     }
    ]
   },
@@ -1558,7 +2010,7 @@
    "Description": "Collect known_hosts files.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.ssh/known_hosts*"
+     "Glob": "/{/home/*,/root,/Users/*}/.ssh/known_hosts*"
     }
    ]
   },
@@ -1567,7 +2019,7 @@
    "Description": "Collect rc files. If the file ~/.ssh/rc exists, sh runs it after reading the environment files but before starting the user's shell or command.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.ssh/rc"
+     "Glob": "/{/home/*,/root,/Users/*}/.ssh/rc"
     }
    ]
   },
@@ -1656,7 +2108,7 @@
    "Description": "Collect GUI shortcut files of users.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/*.desktop"
+     "Glob": "/{/home/*,/root,/Users/*}/*.desktop"
     }
    ]
   },
@@ -1710,7 +2162,7 @@
    "Description": "Collect the list of user's items/devices and items/devices info registered within the Find My application.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Caches/com.apple.findmy.*/Devices.data"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Caches/com.apple.findmy.*/Devices.data"
     }
    ]
   },
@@ -1719,7 +2171,7 @@
    "Description": "Collect data from the gvfs-metadata directory to retrieve user-specific metadata, such as local and remote file access details, custom properties, and interaction history.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.local/share/gvfs-metadata"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/gvfs-metadata"
     }
    ]
   },
@@ -1729,7 +2181,15 @@
    "Rules": [
     {
      "Name": "cron_files",
-     "Glob": "/var/cron /var/adm/cron /var/spool/cron"
+     "Glob": "/var/cron"
+    },
+    {
+     "Name": "cron_files",
+     "Glob": "/var/adm/cron"
+    },
+    {
+     "Name": "cron_files",
+     "Glob": "/var/spool/cron"
     },
     {
      "Name": "anacron_files",
@@ -1754,7 +2214,7 @@
    "Description": "Collect activity tracking data used by KActivityManager (part of KDE) to track and manage user activities, such as recently opened files, applications, and other resources.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.local/share/kactivitymanagerd/resources"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/kactivitymanagerd/resources"
     }
    ]
   },
@@ -1768,7 +2228,7 @@
     },
     {
      "Name": "user_s_keychain_file",
-     "Glob": "/{/home/*,/Users/*}/Library/Keychains"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Keychains"
     }
    ]
   },
@@ -1781,7 +2241,7 @@
     },
     {
      "Name": "Collect_knowledgeC_database_file",
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/Knowledge/knowledgeC.db"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/Knowledge/knowledgeC.db"
     }
    ]
   },
@@ -1795,7 +2255,7 @@
     },
     {
      "Name": "user_s_preferences_and_configuration_plist_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Preferences/{*.plist,.*.plist}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Preferences/{*.plist,.*.plist}"
     }
    ]
   },
@@ -1804,7 +2264,7 @@
    "Description": "Collect Linux Most Recently Used.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/recently-used.xbel"
+     "Glob": "/{/home/*,/root,/Users/*}/recently-used.xbel"
     }
    ]
   },
@@ -1822,16 +2282,16 @@
    "Description": "Collect macOS Most Recently Used.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Preferences/{*.LSSharedFileList.plist,com.apple.finder.plist,com.apple.recentitems.plist,com.apple.sidebarlists.plist}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Preferences/{*.LSSharedFileList.plist,com.apple.finder.plist,com.apple.recentitems.plist,com.apple.sidebarlists.plist}"
     },
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/com.apple.sharedfilelist"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/com.apple.sharedfilelist"
     },
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/com.apple.spotlight.Shortcuts"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/com.apple.spotlight.Shortcuts"
     },
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Preferences/{*.LSSharedFileList.plist,com.apple.finder.plist,com.apple.recentitems.plist}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Preferences/{*.LSSharedFileList.plist,com.apple.finder.plist,com.apple.recentitems.plist}"
     }
    ]
   },
@@ -1899,7 +2359,7 @@
    "Description": "Collect Quarantine Events database file.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV2"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV2"
     }
    ]
   },
@@ -1917,7 +2377,7 @@
    "Description": "This file specifies remote users that can use a local user account on a network.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.rhosts"
+     "Glob": "/{/home/*,/root,/Users/*}/.rhosts"
     }
    ]
   },
@@ -1935,7 +2395,7 @@
    "Description": "Collect saved application state files.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Saved Application State/{data.data,windows.plist,window_*.data}"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Saved Application State/{data.data,windows.plist,window_*.data}"
     }
    ]
   },
@@ -1958,15 +2418,23 @@
     },
     {
      "Name": "Agents_configuration_files",
-     "Glob": "/Library/LaunchAgents /System/Library/LaunchAgents"
+     "Glob": "/Library/LaunchAgents"
     },
     {
      "Name": "Agents_configuration_files",
-     "Glob": "/{/home/*,/Users/*}/Library/LaunchAgents"
+     "Glob": "/System/Library/LaunchAgents"
+    },
+    {
+     "Name": "Agents_configuration_files",
+     "Glob": "/{/home/*,/root,/Users/*}/Library/LaunchAgents"
     },
     {
      "Name": "Daemons_configuration_files",
-     "Glob": "/Library/LaunchDaemons /System/Library/LaunchDaemons"
+     "Glob": "/Library/LaunchDaemons"
+    },
+    {
+     "Name": "Daemons_configuration_files",
+     "Glob": "/System/Library/LaunchDaemons"
     },
     {
      "Name": "login_items_installed_using_the_Service_Management_framework",
@@ -1980,7 +2448,11 @@
    "Rules": [
     {
      "Name": "anifest_files",
-     "Glob": "/lib/svc/manifest /var/svc/manifest"
+     "Glob": "/lib/svc/manifest"
+    },
+    {
+     "Name": "anifest_files",
+     "Glob": "/var/svc/manifest"
     },
     {
      "Name": "ethod_service_start_files",
@@ -2003,7 +2475,31 @@
    "Rules": [
     {
      "Name": "configuration_files",
-     "Glob": "/etc/systemd /lib/systemd/system /usr/lib/systemd /usr/local/lib/systemd/system /usr/local/lib/systemd/user /usr/local/share/systemd/user /usr/share/systemd/user"
+     "Glob": "/etc/systemd"
+    },
+    {
+     "Name": "configuration_files",
+     "Glob": "/lib/systemd/system"
+    },
+    {
+     "Name": "configuration_files",
+     "Glob": "/usr/lib/systemd"
+    },
+    {
+     "Name": "configuration_files",
+     "Glob": "/usr/local/lib/systemd/system"
+    },
+    {
+     "Name": "configuration_files",
+     "Glob": "/usr/local/lib/systemd/user"
+    },
+    {
+     "Name": "configuration_files",
+     "Glob": "/usr/local/share/systemd/user"
+    },
+    {
+     "Name": "configuration_files",
+     "Glob": "/usr/share/systemd/user"
     },
     {
      "Name": "sessions_files",
@@ -2019,7 +2515,11 @@
     },
     {
      "Name": "per_user_configuration",
-     "Glob": "/{/home/*,/Users/*}/.config/systemd /{/home/*,/Users/*}/.local/share/systemd"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/systemd"
+    },
+    {
+     "Name": "per_user_configuration",
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/systemd"
     },
     {
      "Name": "per_user_transient_timers",
@@ -2035,7 +2535,7 @@
      "Glob": "/Library/Application Support/com.apple.TCC/TCC.db"
     },
     {
-     "Glob": "/{/home/*,/Users/*}/Library/Application Support/com.apple.TCC/TCC.db"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Application Support/com.apple.TCC/TCC.db"
     }
    ]
   },
@@ -2056,7 +2556,7 @@
    "Description": "Collect tracker db files. Tracker provides searching and indexing functionality for the GNOME desktop environment and beyond.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.cache/tracker3/files/{*Audio.db*,*Documents.db*,*FileSystem.db*,*Pictures.db*,*Software.db*,*Video.db*,meta.db*}"
+     "Glob": "/{/home/*,/root,/Users/*}/.cache/tracker3/files/{*Audio.db*,*Documents.db*,*FileSystem.db*,*Pictures.db*,*Software.db*,*Video.db*,meta.db*}"
     }
    ]
   },
@@ -2065,7 +2565,7 @@
    "Description": "Collect Trash info file.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.local/share/Trash/info/*.trashinfo"
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/Trash/info/*.trashinfo"
     }
    ]
   },
@@ -2084,11 +2584,19 @@
    "Rules": [
     {
      "Name": "system_wide_Upstart_configuration_files",
-     "Glob": "/etc/init /etc/xdg/upstart /usr/share/upstart/sessions"
+     "Glob": "/etc/init"
+    },
+    {
+     "Name": "system_wide_Upstart_configuration_files",
+     "Glob": "/etc/xdg/upstart"
+    },
+    {
+     "Name": "system_wide_Upstart_configuration_files",
+     "Glob": "/usr/share/upstart/sessions"
     },
     {
      "Name": "user_session_Upstart_configuration_files",
-     "Glob": "/{/home/*,/Users/*}/.config/upstart"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/upstart"
     }
    ]
   },
@@ -2098,7 +2606,7 @@
    "Rules": [
     {
      "Name": "Apple_Accounts_database_files",
-     "Glob": "/{/home/*,/Users/*}/Library/Accounts/Accounts*.sqlite*"
+     "Glob": "/{/home/*,/root,/Users/*}/Library/Accounts/Accounts*.sqlite*"
     },
     {
      "Name": "information_about_the_users_that_have_logged_in_to_the_macOS_computer_as_recovered_from_the_settings_plist_files",
@@ -2163,15 +2671,23 @@
    "Rules": [
     {
      "Name": "system_wide_XDG_autostart_files",
-     "Glob": "/etc/xdg/autostart /usr/share/autostart"
+     "Glob": "/etc/xdg/autostart"
+    },
+    {
+     "Name": "system_wide_XDG_autostart_files",
+     "Glob": "/usr/share/autostart"
     },
     {
      "Name": "user_specific_XDG_autostart_files",
-     "Glob": "/{/home/*,/Users/*}/.config/autostart /{/home/*,/Users/*}/.local/share/autostart"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/autostart"
+    },
+    {
+     "Name": "user_specific_XDG_autostart_files",
+     "Glob": "/{/home/*,/root,/Users/*}/.local/share/autostart"
     },
     {
      "Name": "user_specific_XDG_autostart_files_not_part_of_XDG_standard_but_used_by_KDE",
-     "Glob": "/{/home/*,/Users/*}/.config/autostart-scripts"
+     "Glob": "/{/home/*,/root,/Users/*}/.config/autostart-scripts"
     }
    ]
   },
@@ -2180,7 +2696,7 @@
    "Description": "Collect xsession errors file. This is the error log produced by X window system.",
    "Rules": [
     {
-     "Glob": "/{/home/*,/Users/*}/.xsession-errors"
+     "Glob": "/{/home/*,/root,/Users/*}/.xsession-errors"
     }
    ]
   },
@@ -2208,7 +2724,15 @@
     },
     {
      "Name": "ABRT_files",
-     "Glob": "/var/spool/abrt /var/spool/abrt-upload /var/tmp/abrt"
+     "Glob": "/var/spool/abrt"
+    },
+    {
+     "Name": "ABRT_files",
+     "Glob": "/var/spool/abrt-upload"
+    },
+    {
+     "Name": "ABRT_files",
+     "Glob": "/var/tmp/abrt"
     },
     {
      "Name": "Apport_or_kdump_files",
