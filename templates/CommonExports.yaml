@@ -11,8 +11,10 @@ LET VQL_MATERIALIZE_ROW_LIMIT <= 10
 LET NTFS_CACHE_TIME <= 100000
 LET NTFS_DISABLE_FULL_PATH_RESOLUTION <= TRUE
 
+{{ if ne .Config.Transformer "uac" -}}
 // Initialize libmagic before we call it from multiple threads.
 LET _ <= magic(path="", accessor="data")
+{{ end -}}
 
 LET S = scope()
 LET Verbose <= S.Verbose || FALSE
@@ -146,9 +148,23 @@ LET ShouldUpload(Details) = if(
        then=Details + ShouldUploadSignedBinary,
        else=Details + ShouldUploadAnyFile))
 
+{{ if eq .Config.Transformer "uac" -}}
+// The DOS header stores the PE signature offset at byte 60.
+LET ReadU32(OSPath, Offset) = parse_binary(
+  filename=OSPath, profile="[]", struct="uint32", offset=Offset)
+
+// Read the four-byte PE signature only when it fits inside the file.
+LET HasPESignature(OSPath, Size, Offset) =
+  Offset >= 64 AND Offset <= Size - 4 AND
+  ReadU32(OSPath=OSPath, Offset=Offset) = 17744
+
+LET IsPE(OSPath, Size) = Size >= 68 AND
+  parse_binary(filename=OSPath, profile="[]", struct="uint16", offset=0) = 23117 AND
+  HasPESignature(OSPath=OSPath, Size=Size, Offset=ReadU32(OSPath=OSPath, Offset=60))
+{{ end -}}
 // If the file is a binary, also add authenticode information.
 LET MaybeBinary(OSPath, Details) = ShouldUpload(Details=if(
-  condition=Details.Magic =~ "PE.+executable",
+  condition={{ if eq .Config.Transformer "uac" }}Details.IsPE{{ else }}Details.Magic =~ "PE.+executable"{{ end }},
   then=Details + dict(Signatures=authenticode(filename=OSPath)),
   else=Details))
 
@@ -158,7 +174,7 @@ LET MaybeHash(OSPath, Details) = if(
   condition=NOT OSPath =~ TrustedPathRegex AND
     Details.Stat AND Details.Stat.Size < MaxHashSize,
   then=Details + dict(Hashes=hash(path=OSPath),
-                      Magic=magic(path=OSPath)),
+                      {{ if eq .Config.Transformer "uac" }}IsPE=IsPE(OSPath=OSPath, Size=Details.Stat.Size){{ else }}Magic=magic(path=OSPath){{ end }}),
   else=Details)
 
 // Calculate the details column with hashes and magic.
