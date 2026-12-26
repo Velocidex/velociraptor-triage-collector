@@ -1,0 +1,822 @@
+<!doctype html><html lang=en dir=ltr data-theme=light data-layout=centered><head><meta name=generator content="Hugo 0.173.1"><meta name=generator-theme content="Book Theme: https://github.com/alex-shpak/hugo-book"><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content="Linux.Triage.UAC This artifact is built automatically from the UAC project project.
+You can download the artifact for manual import into Velociraptor.
+The description below explains how to use this artifact in practice.
+The artifact will generate a list of globs and prepend the device name to each glob. Velociraptor’s glob() plugin implementation is very efficient and minimizes the number of passes it needs to make over the filesystem, when using multiple glob expressions at the same time.
+"><meta name=theme-color media="(prefers-color-scheme: light)" content="#ffffff"><meta name=theme-color media="(prefers-color-scheme: dark)" content="#2e3440"><meta name=color-scheme content="light dark"><meta name=format-detection content="telephone=no"><meta property="og:url" content="http://triage.velocidex.com/docs/linux.triage.uac/"><meta property="og:site_name" content="Triage Artifacts"><meta property="og:title" content="Linux.Triage.UAC"><meta property="og:description" content="Linux.Triage.UAC This artifact is built automatically from the UAC project project.
+You can download the artifact for manual import into Velociraptor.
+The description below explains how to use this artifact in practice.
+The artifact will generate a list of globs and prepend the device name to each glob. Velociraptor’s glob() plugin implementation is very efficient and minimizes the number of passes it needs to make over the filesystem, when using multiple glob expressions at the same time."><meta property="og:locale" content="en"><meta property="og:type" content="website"><meta itemprop=name content="Linux.Triage.UAC"><meta itemprop=description content="Linux.Triage.UAC This artifact is built automatically from the UAC project project.
+You can download the artifact for manual import into Velociraptor.
+The description below explains how to use this artifact in practice.
+The artifact will generate a list of globs and prepend the device name to each glob. Velociraptor’s glob() plugin implementation is very efficient and minimizes the number of passes it needs to make over the filesystem, when using multiple glob expressions at the same time."><meta itemprop=datePublished content="2025-08-11T00:00:00+00:00"><meta itemprop=dateModified content="2025-08-11T00:00:00+00:00"><meta itemprop=wordCount content="2226"><title>&lt;span class="icon">
+&lt;i class="fa-solid fa-desktop">&lt;/i>
+&lt;/span>
+Linux.Triage.UAC
+• Triage Artifacts</title><link rel=icon href=/favicon.svg type=image/svg+xml><link rel=icon href=/favicon.png sizes=any><link rel=apple-touch-icon href=/apple-touch-icon.png><link rel=manifest href=/manifest.json><link rel=canonical href=http://triage.velocidex.com/docs/linux.triage.uac/><link rel=stylesheet href=/book.min.744580663b76732a2e0d75f87cbd539117d0ba6f0564f993fe275aa1967a6766.css integrity="sha256-dEWAZjt2cyouDXX4fL1TkRfQum8FZPmT/idaoZZ6Z2Y=" crossorigin=anonymous><link rel=alternate type=application/rss+xml href=http://triage.velocidex.com/docs/linux.triage.uac/index.xml title=Linux.Triage.UAC><script src=/js/jquery-3.3.1.min.js?1703133391></script><link href=https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css?1703133392 rel=stylesheet><link href=/css/theme.css rel=stylesheet><link href=//cdn.datatables.net/2.3.0/css/dataTables.dataTables.min.css rel=stylesheet><script src=//cdn.datatables.net/2.3.0/js/dataTables.min.js></script><link href=//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css rel=stylesheet><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css><script src=https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js></script><script src=https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/yaml.min.js></script><script src=https://cdnjs.cloudflare.com/ajax/libs/featherlight/1.7.13/featherlight.min.js integrity="sha512-0UbR6HN0dY8fWN9T7fF658896tsPgnbRREHCNq46J9/JSn8GonXDZmqtTc3qS879GM0zV49b9LPhdc/maKP8Kg==" crossorigin=anonymous referrerpolicy=no-referrer></script><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/featherlight/1.7.13/featherlight.min.css integrity="sha512-56GJrpSgHk6Mc9Fltt+bQKcICJoEpxtvozXPA5n5OT0rfWiqGlJmJCI/vl16kctf/0XbBloh03vl7OF2xFnR8g==" crossorigin=anonymous referrerpolicy=no-referrer><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css rel=stylesheet><script>$(document).ready(function(){$(".json-renderer").each(function(){try{data=JSON.parse($(this).text()),$(this).jsonViewer(data,{collapsed:!0,rootCollapsable:!1})}catch{}}),$(".datatable").each(function(){new DataTable(this,{paging:!0})}),$(".scroll-datatable").each(function(){let e=$(this),t=new DataTable(this,{paging:!1,scrollY:200})})})</script></head><body dir=ltr class="book-kind-section book-type-docs"><div class="book-container flex"><aside class=book-menu aria-label=Menu><div class=book-menu-content><nav><div class=book-brand><a class="flex align-center" href=/><span>Triage Artifacts</span></a></div><ul><li><a href=/docs/triage_artifacts/>Preservation Artifacts</a><ul></ul></li><li><a><span class=icon><i class="fa-solid fa-blog"></i>
+</span>Blog</a><ul><li><a href=/docs/blog/developing/><span class=icon><i class="fa-solid fa-code"></i>
+</span>Developing Targets</a><ul></ul></li></ul></li><li><a href=/docs/linux.triage.uac/ class=active><span class=icon><i class="fa-solid fa-desktop"></i>
+</span>Linux.Triage.UAC</a><ul><li><a href=/docs/linux.triage.uac/rules/><span class=icon><i class="fa-solid fa-book"></i>
+</span>Rules</a><ul></ul></li></ul></li><li><a href=/docs/windows.triage.targets/><span class=icon><i class="fa-solid fa-desktop"></i>
+</span>Windows.Triage.Targets</a><ul><li><a href=/docs/windows.triage.targets/rules/><span class=icon><i class="fa-solid fa-book"></i>
+</span>Rules</a><ul></ul></li></ul></li><li><a href=/docs/github/><span class=icon><i class="fa-brands fa-github"></i>
+</span>Github</a><ul></ul></li></ul></nav><script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script></div></aside><header class="book-header hidden"><div class="flex align-center justify-between gap"><input type=checkbox class=toggle id=menu-control>
+<label for=menu-control aria-label=Menu><svg class="book-icon" aria-hidden="true"><use href="/iconset.min.075abc2f4b2a115c7499b9f31325aecb3d24f471b1e8f41b8a634e4913b10214.svg#menu"/></svg></label><div class=book-brand><a class="flex align-center" href=/><span>Triage Artifacts</span></a></div><div></div></div></header><main class=book-page><article class="markdown book-article"><h1 id=linuxtriageuac>Linux.Triage.UAC<a class=anchor href=#linuxtriageuac aria-label=Link></a></h1><p>This artifact is built automatically from the <a href=https://github.com/tclahr/uac>UAC
+project</a> project.</p><p>You can <a href=Linux.Triage.UAC.zip>download the artifact</a> for manual
+import into Velociraptor.</p><p>The description below explains how to use this artifact in practice.</p><p>The artifact will generate a list of globs and prepend the device name
+to each glob. Velociraptor&rsquo;s <code>glob()</code> plugin implementation is very
+efficient and minimizes the number of passes it needs to make over the
+filesystem, when using multiple glob expressions at the same time.</p><p>Therefore the artifact first traverses all the rules to build a large
+list of glob expressions, which it uses to search for candidate files.</p><h2 id=parameters>Parameters<a class=anchor href=#parameters aria-label=Link></a></h2><ol><li><p><strong>MaxFileSize</strong>: Sometimes we encounter very large files in
+unexpected location (e.g. browser cache). This setting ensures that
+very large files will not be collected. By default the setting is
+disabled (i.e. we collect any file size), but it is a good idea to
+limit it as very large files are not often useful.</p></li><li><p><strong>UPLOAD_IS_RESUMABLE</strong>: This setting controls how uploads are send
+from the Velociraptor client to the server. When enabled, the
+client will send upload information in advance so that if the
+collection times out or the client is restarted, the uploads may be
+resumed.</p><p>The setting only has an effect when collecting this artifact
+remotely from a client (i.e. does nothing for offline collections).</p></li></ol><p>Following these parameters, there are many checkboxes for each
+possible collection target.</p><h2 id=artifact>Artifact<a class=anchor href=#artifact aria-label=Link></a></h2><div style=max-height:500px;overflow-y:auto><pre>
+<code style=margin-top:-40px;font-size:medium class=language-yaml>
+
+name: Linux.Triage.UAC
+description: |
+  NOTE:
+    This artifact was built from [The Velociraptor Triage
+    Repository](https://triage.velocidex.com/docs/)
+
+  Commit 8c36786 on 2026-12-26T13:29:17Z
+
+parameters:
+  - name: HighLevelTargets
+    description: A shorter list of Meta-Targets
+    type: multichoice
+    default: &#34;[]&#34;
+    choices:
+    - _All
+
+  - name: Targets
+    type: multichoice
+    description: All targets available
+    default: &#34;[]&#34;
+    choices:
+    - _All
+    - Acct
+    - Addressbook
+    - Advanced_log_search
+    - Anydesk
+    - Apache
+    - Apple_notes
+    - Apt
+    - Ark
+    - Aspera_connect
+    - Atftp
+    - Authorized_keys
+    - Aws_ssm_agent
+    - Azure_vm_agent
+    - Biome
+    - Box
+    - Brave
+    - Cache
+    - Chrome
+    - Chromium
+    - Config
+    - Coreanalytics
+    - Coredump
+    - Deleted
+    - Desktop
+    - Dev_db
+    - Dev_shm
+    - Discord
+    - Dnf
+    - Dolphin
+    - Dpkg
+    - Dragon_player
+    - Dropbox
+    - Ds_store
+    - Edge
+    - Etc
+    - Facebook_messenger
+    - Filezilla
+    - Findmy
+    - Firefox
+    - Geany
+    - Gedit
+    - Git
+    - Gnome_text_editor
+    - Google_drive
+    - Google_earth
+    - Gvfs_metadata
+    - Gwenview
+    - History
+    - Icloud
+    - Imessage
+    - Installed_applications
+    - Itunes_backup
+    - Job_scheduler
+    - Journal
+    - Kactivitymanagerd
+    - Katesession
+    - Kde_mru
+    - Keychain
+    - Knowledgec
+    - Known_hosts
+    - Konqueror
+    - Lesshst
+    - Library_preferences
+    - Libreoffice_mru
+    - Linux_mru
+    - Locate_db
+    - Macos
+    - Macos_mru
+    - Macos_unified_logs
+    - Microsoft_office_mru
+    - Microsoft_teams
+    - Nano
+    - Netscaler
+    - Network_application_usage
+    - Networkmanager
+    - Nginx
+    - Okular
+    - Opera
+    - Photos
+    - Php
+    - Pkg_contents
+    - Powerlog
+    - Qnap_qsync
+    - Quarantine_events
+    - Rc
+    - Rclone
+    - Recovery_account_info
+    - Relink
+    - Rhosts
+    - Run_log
+    - Run_shm
+    - Rustdesk
+    - Safari
+    - Saved_application_state
+    - Security_backups
+    - Sessions
+    - Signal
+    - Skype
+    - Slack
+    - Solaris
+    - Splashtop
+    - Startup_items
+    - Steam
+    - Svc
+    - Synology_drive
+    - System_version
+    - Systemd
+    - Tcc
+    - Teamviewer
+    - Telegram
+    - Thinlinc
+    - Thunderbird
+    - Tmp
+    - Tomcat
+    - Tracker
+    - Trash_info
+    - Udev
+    - Upstart
+    - User_accounts
+    - Utmp
+    - Var_adm
+    - Var_ld
+    - Var_log
+    - Var_run_log
+    - Var_spool
+    - Var_tmp
+    - Viber
+    - Viminfo
+    - Vivaldi
+    - Vlc
+    - Vyatta
+    - Wget
+    - Whatsapp
+    - Wps_office_mru
+    - Xdg_autostart
+    - Xsession_errors
+    - Yum
+
+  - name: TrustedPathRegex
+    type: regex
+    default: &#34;^/usr/bin/&#34;
+    description: |
+      Do not hash or upload any adaptive files matching this regex.
+
+  - name: MaxFileSize
+    type: int
+    default: 18446744073709551615
+    description: |
+      The max size in bytes of the individual files to collect.
+      Set to 0 to disable it.
+
+  - name: MaxHashSize
+    type: int
+    default: &#34;100000000&#34;
+    description: |
+      The max size in bytes of the individual files to hash.
+
+  - name: DropVerySlowRules
+    type: bool
+    default: Y
+    description: Ignore inefficient targets
+
+  - name: SlowGlobRegex
+    type: hidden
+    default: &#34;^/**&#34;
+    description: A regex to eliminate slow globs.
+
+  - name: WORKERS
+    type: int
+    default: &#34;5&#34;
+    description: |
+      Number of concurrent workers to use for parsing and compressing.
+
+  - name: UPLOAD_IS_RESUMABLE
+    type: bool
+    default: Y
+    description: |
+      If set the uploads can be resumed if the flow times out or
+      errors.
+
+  - name: PreferredAccessor
+    default: auto
+    description: The accessor to use.
+
+  - name: RootDirectory
+    default: /
+    description: The root directory to start searching from (can use a mount point for deaddisk analysis).
+
+export: |
+  -- We need to materialize into a scope variable. If this is too
+  -- large, VQL will use too much memory keeping these objects alive.
+  LET VQL_MATERIALIZE_ROW_LIMIT &lt;= 10
+  LET NTFS_CACHE_TIME &lt;= 100000
+  LET NTFS_DISABLE_FULL_PATH_RESOLUTION &lt;= TRUE
+  
+  LET S = scope()
+  LET Verbose &lt;= S.Verbose || FALSE
+  LET MaybeLOG(Message, Args) = if(condition=Verbose,
+    then=log(message=Message, level=&#34;DEBUG&#34;, dedup= -1, args=Args),
+    else=TRUE)
+  
+  // Only enable resuming if the upload() plugin version is recent
+  // enough. Earlier versions could lead to crashes in some cases.
+  LET UPLOAD_IS_RESUMABLE &lt;= S.UPLOAD_IS_RESUMABLE &amp;&amp; version(
+    function=&#34;upload&#34;) &gt; 2
+  
+  LET CollectionPolicy &lt;= S.CollectionPolicy || &#34;ExcludeSigned&#34;
+  
+  // Helper for VQL targets - try to download the file, but if failed,
+  // we return an empty row to record the filename.
+  LET TryToDownload(OSPath, Row) = SELECT *,
+    Data &#43; dict(Details=GetDetails(OSPath=OSPath) || dict()) AS Data
+  FROM switch(
+  a={
+      SELECT *, &#34;auto&#34; AS Accessor, Row AS Data
+      FROM stat(filename=OSPath || &#34;&#34;, accessor=&#34;auto&#34;)
+    }, b={
+      SELECT OSPath,
+             0 AS Size,
+             NULL AS Btime,
+             NULL AS Ctime,
+             NULL AS Mtime,
+             NULL AS Atime,
+             &#34;&#34; AS Accessor,
+             Row AS Data
+      FROM scope()
+  })
+  LET GlobTable &lt;= gunzip(string=base64decode(string=&#34;H4sIAAAAAAAC/&#43;x933PbOPLn&#43;/4VLj7yaPJut&#43;7eHXuSy3eSmUzsye7W1hYKIiEJKxLgAKBsJZX726/Q
+  &#43;EGQoiRKohxPff1gC&#43;hufLrxkyDYAP5ydfWAxYKo5HNTkuRdyWfJZzL/y9XVTZ6rhDwpwgpSILmRilQI
+  5zlvmKJsgea0JBLNBa9QQea4KRUqeY4V5SyJsjUWGS6qjDzhPFdZHCUOchsp51WFWYFmWGpNTVVhsQF8
+  B2RkM4nXGm0fFljVS6bTxKMTFVVWH0wRGhmmPJzZRhJxOKeNFG1Oi0IQKWecr5L3FV4Qr/VbtuQVyeIk
+  E5yrJPtdEiGz&#43;Hv2gc4EFpvspq5Laurk6r6pay5UZuHecL7KAE5uaflIFC6wwtMpcohbqjRRl8YkWoJw
+  nOJZXhQzWxfFGrOcFKjkCyQJFvky0Qrj9F8fyn//61f&#43;73&#43;9W/w76UbTOOlww8i/7uW/vxtotimIXCU5
+  Z3O6aARYhySRUv8KknNRULaQSOaCECaXXKF8iRXSLV4JnI&#43;ozhQbJR2Fi5LPcIm6ejVozhkjOUS7&#43;ETl
+  2RBSYNlBU2z6OK3ZogvSz/FhrHgwX3uLTpoc6vIr&#43;RgV2Q3b3PVVmGJxALbrlXzhcpeCgElS43xJkkBm
+  qVRdZPEOLgbKX3fyv&#43;E8J1Jq5XFiwimEiRBcoDYI1O97tXgldUkQ44rI5AunOUEfScUlcl3LZfKk7pXz
+  KsVaQbrW0JVGzj77qsluS94UbTz1PS4w6mhD3gne1Fe3nClMmeYtNCFtbQHc7BeuyL3igqTyj5Iq4jSr
+  xDX2Wum/VPeRtDBcsUr2djX9DCszucSCZFisdDMkTEFD8wBvS6xqvIK2eM9wjdZE6Da7vxPD&#43;F7X06JK
+  hncgypoI7AaDRDNQSaU6MNBAqsymynQqSDQEWfLFUWC28Q5BmfrzLfZYVEOylLR9zqi5qvfXNtYiaEml
+  4mJjEjVqyQX9Sgq0Ihu5P7mUywx3E9hG&#43;CiRlBXCC8JU79nQGY4r/JWzTMpqIJktYN/pvWwWp74gvzaC
+  oLVLgt2DTgnezEoil5zDtKOH9YhBfhcMeSJ5o/QUJRe0VhJRlpcNjOpSFUQIaKRSFbxRDpXOHGomGnZt
+  J3VZwR9ZyXExpKafQc0FuTeUVzDg1YKusSIgUsyymaYbCf6UbD/6eu3IF/W&#43;Ee4Nf4I/32yOgz5pVB3U
+  GT7QXOIPfCGd9KDgQfXbCAKvSVJQQXLFBT0jExrons/VIxbExK7fCP4oici&#43;/aRfHMzo9ZaW5OoeJsLJ
+  e1aQJ1LcvUk&#43;6HH2Sg/feEGSe/PQl9&#43;HTQza32ljr6nPP5PJMLDPNOqLK0z3INPPY7AwnbIMz&#43;tY&#43;ypY
+  vxdUWKxknNxyvqJExsmdHZ7cC0ric3DlZd7iNc05k3Hyf82DIk4&#43;8AVlV3dY4Tj5SAqKrzzrF6IeuVhd
+  3cAU/OqTIAXVJd9yPulCloowdXWvsCLJJ0HmRBCWE5n81nCFP2KGF0TEyWeis0XZ4gqz4uqXnz7EyT3J
+  G0HCJPdLLlTeKBkn9xuWa6vsjOhvyQOvr&#43;6p0tl4EI1UVw98RXRWvlBJFSmuPlC2ksnfyexGaqPu7PgW
+  a5LJ4FblPEtvfK2sl1FZ4Tj0WicvpAPtGYFf6&#43;iMOrqFF22oKTQzJYpyTUPu&#43;bkZ82QCGLlvfBurbcLe
+  qyfknGUpaHgJtr0gS3b3p2NsvF0KXl3MyF7jesf5oiSZ0flsRnRKagEmpEajLSlDu86f2awRymlT7VR/
+  et/KLbTrXj5&#43;Z76JmOq6uC2&#43;XrhYpM6G9NYbB8Xj6IE1PxWLKUa6jzQXXPK5utKAI/EHKt1mdXQLrJze
+  VCuy2fTEa3JxYw5ofEsFmfOnU0rYQfOvtCxxNjdI02D3au/tsdgTtFGbr9TmKzszt2f0YG9B5/m425Kf
+  OfujIYKLM2p1RbleYpsa1WFMhrsqiFsKr2vZKjDVFaj5FZZzz2&#43;KulNzjSXtwzYF5LGaJn28gR1Gv22e
+  /DltgcbJjfZO03xWK3bovMdzLOhEFW6&#43;6RjIaXW0X5D6ejI96z/CmC90jctiihxbpPHYkzbqtdGVWp22
+  Ya&#43;f3aYfpBc61drlvdOtOrbADHKKRfLONP3M9dFtqyaYQnUn8S/EQLtA2JnPT2PbWavLvcp8XWo5Z6kl
+  qI/pm/Fr1fzYqhnuwK&#43;1cm6t0KbqDK8TLFxMMKxOYtWBJYyJzDSNeopie23MUzTmM&#43;rjUIN5raBzKggG
+  8L3eT9/SGOGSgvNuGmsPI8psgDdKh2rBdf0maSzyJPWyuVwWVMgkXcllktp0LpVPo3LN/WrZXx3/qxf4
+  KpeErZ25gmCGy42iOfhsddxf7iheMC4VzU0ByyxOcy4I8kk8SNFUdXLz5vNDx7Vb1pyXGZ4JNVrwuqm9
+  29NueVXVQ7Aw3URcoJWOd1LkAstlVxyy0goan3ypdGeqeNFoUu5kowwYWZzFmWVmjpnFI3DXWACaM4cL
+  MjpdSWd2I0EReI1ZSmuGDqQG846URJEi4TWxjnOIz1GFS5pT3kjdwnIijfu4Lksbz0oqFfKJUEGMIxsX
+  MlVPykLLleL7/QPjtDBSNsUaFTPnhysalhVknRazPcw84MplpdkFWWdyWdlCu6My56JIzHuurrKSrElZ
+  zNB0X&#43;8LoyP7Fps1iCxO4qzztMys0iz&#43;/hxWdWbu1jpc1&#43;ndizPUzmPPLcGz3jqd8vZLkgPv5PVc&#43;MHs
+  GHVsPuTCihpWEIGIylHB5qgumwVlWg4VnYUxovKsYPOsFUgLj2v6ZQewBZOouwJTsPm15RgAXtZLypJR
+  VWhkUe&#43;3g3NeY76YBtOJ96HXq0UysJ2hqFcL7&#43;ILQlJh1ciOHJ2BXGZYRlTgBWeoLvGGiHGlCylMApEP
+  gJyR8YtAt7U2BM/rGX/an/HCCJkEEknFBXgsp3f3SHci01P1J8cplhG7H1jPfBnqG3XeO3734&#43;fLMG3P
+  N&#43;IJ7DtruO3X5OtbyhlvKW11XKChvNbMj6yZHaPLa6WcUykq14&#43;oRorMbHMjKg8ZvajbfOPIb3FO9KZd
+  VBEpCVscmBvsHQUdQhb7LYN6NAani1EzjrmT1rt4n6oyTmJXYPH3Ht4pI4JeVPI6asH/Q3KVvh2hlBXV
+  JjnpC/gc0qZxdkfWNCey3clmvV&#43;mmElYqOzbzPakGc5XTS3dvluYyPjMHKU27TnNnKrjAu5Fz2pJx63o
+  GM2HN4JvlTAuCs5kGidOjXSbYZPcjH0&#43;7nbiyVQU8yDm&#43;MRPjNL/SM6SuR0yvYBVivrAcy4qu4XS01Zk
+  o3t2Ast3FrAmoqIm816uLnEeQNWCzLV0UguuzCb2lmk27rdRumCcxakLBYJm7nYtNyyPPfWRzLQXU7hh
+  &#43;MjiH9WvTqqR1zoI6&#43;ASA8BrtfygaumOhq/VcEo1vCOYbUZNixZaMrPPGCAGAKfXX5x18ONzQX1f3QFc
+  UDX&#43;mIaFFr&#43;u7Oxfz8sClPPMmx4ainMXLFXJO6rQkvOVWw1d&#43;Hi4phpn6YKqDBiu0Kg7aADSLKiysUOn
+  bvimQ5WtDI9HVL4NRFSeeaIXPUJfLzHjFUGKPCmkS4WL8RXvmvlijQXFTO3AO68JXFIJNIZhBeA5gwpB
+  1ySxkTsdQYeO3RjhwAZAb&#43;/h4&#43;i2NrUMjjlQS6xQbvxo9au8HkntoQgz3iiEy1J/kYM05q3FJFnCdi1C
+  GKqxUBSX5QZxgXJe1SVRpNwgPR8mBVIcdbLHBcJsY8EcljRQ9oQPk0qr1HCNIgI9LmlJukA3dY0esUSi
+  YUwvPjyE2cKl5GbNdihTGlqXKprzsiBCIj1MB1r1mTeokRq1o9J&#43;LES4rieqIbCi9usE9hQK/8o8Sb1R
+  RSrZy28z82Eu7NeZH1YIcVZROB1pbO5lJ/s7KthkG9pAgSg7lCn4Dm0TYYkeSVnq3xBbkBIHjRNOepPu
+  7LfpysIdzuZOJPmTlsYpDaCX935LIFioZXJeSV/9pEGyOF25h3KIfdpapnGDJJMDm6lZC7ieS19ER0yf
+  1nPp5yIG6JGwNSWP42acVljk3bTH5mMCnHba1sWy67oHvZnsK0KSxj6Uc7ls6QUOYySMlETKpVRJyjoy
+  shvLw9gTZ2H0qwvFqQ0x8pjMaStjXgbeQ79MbE/qdrqzljAoHOaW3VjgUBm0l/Ejinlg9CYCtNJaSGH8
+  gfSYYFD9Q5wL94wRpOIwSfCixrZTcwaJ73gu3WRLHyb1LS8pYUoPIokkYk2EDtoyroiUeEESrBTOlxVh
+  alSxfjTJZHbTpusCwtmFYw4624LUKf2I955JhcuSFAi3&#43;ZXJnKMafJ&#43;g4Oiw0AilMeyd0tZn79mcpwB6
+  ScVBrcmLaee1uhj2pUvuvAICoh0GnTrzmubs/kxyQmsADIVDaNUwIpFZxz79yw&#43;f0ZLob1zZG0AC7P/i
+  MyTzJdEOiSLBDOciGM0Cz0rDGUrTHl4aHhqH1X7ZAHpIcssMXFTZDgu2ZMfKGf07pBWeya4FKtM0K9oI
+  hkt7lu1/bMyH/p8ZzH7GuaJrqjaV&#43;SRZjJ8brPpJM0Ekb0RuT5n8GStih9TxoJhxtql4I9NVm3wL7sxD
+  Ni&#43;nwxy5uRu/IKgSzfji&#43;Awnd97xvGkfFz&#43;TTb7ElLkDpFc23u&#43;1Tk5mxo0ldYJdFDv57qMc7MAe3sAx
+  /ljqz/D5wNGM2vv3riEq81LZyoVunZNsgHDLy5LkCrVC0xxYe0g9Q0su1YhzPVetsHnk&#43;q30iducOva7
+  6M5t9GM&#43;Dp6uttORW52D/k0&#43;Ljv&#43;TtvKD3&#43;j3J3bgcX/p6p0C/9xokXdXDdc7Y9PN2ZHGfQMKLkkhX0F
+  xmtStCYFRvTM2&#43;kJAp3NfSbgrOul0c/J2DXTtlBNijYzIt&#43;CBNuPqiOT5j/YHB3xwb7L7C9ZI3REAlMV
+  uoyyUxODyZ3EZigI1sikGzMDkjsXPXBhbidB4ewtcMnRT1QQSlIb&#43;L5Tox1fj9F4cHAbaQrh8znNDz9y
+  9o2ZgPMr4GTfzEHS5ea6kaRIn2akTARZUKnEpuIFndvEMn3Km2EzptizULaYL8Akt9bxwqwKP3gHpqVn
+  1ydrng42qG1ck5jnGFYl3VaYYgbOZnq1zj7fQe4jzrkc3Wp7neHD/b0eCQrtj/WBSmV7R9eViogtsrEZ
+  BvotnqQFmWGhqTLsZC/D0FNs2X&#43;ev6y5KuliqVLvezi9Dsi8O0U&#43;gG8YnVNzH4dMzF0BZgKL9DcpdHP/
+  YfBtDk4Jl2Wq99lMh6Z/p4PL4t1gv9sI4Pz&#43;&#43;/u7QaBiljUNLfTXxVFAilZEL5ztAiv89keZOdlxwALn
+  ZP23MbhxaoVb4AQ3BVVFePQ8UMLiSeaSrAlT0t8wZKVNgWdfeNlUROrv3V5yVPod4l2hzibRUAye5&#43;EC
+  yuivriGUc11GRz6ie8cWtX7pcffUonCs6QmmEjyM22luu4xzslm71dnHzpAORXAlp9gF5yGzBw0Z7Ibb
+  o2yS7ZOAmvmdf5fWuWNPwsMzW2FnPG2x&#43;9DVKFNGX9FzTKX7TTrBDRj7NU/aAgL1z6D6QEN4ZmNGtIeD
+  Fo171z2mQVhng2sDDe/bh1RftFp&#43;gD1BC/0RpXGwXYw1apLNzP32sXtT8171z9Fbdmwffwbj9o8rP8yu
+  zlB7lBV82kFFz/X8MRG7lF2&#43;iTyPGfsaw7NYEFT7IX3yuAM3x9b1CHXPMSCUQ68OlzCm09GeTeuBYSew
+  4xfM&#43;P7VYIYZ79za9gtRMsclEUlw5AxzRMQkWjQ0iTJPygzJaRxKvsYigCj5wl9s26IA9RDIunYJ1/W2
+  sH0lHb4jbl5iucyYDPyl7XeH8PUUNeBaol8Of9ehwcvKkEtoRILOgXTCfc6iS/6IMOtolIQV4BsqSE7o
+  mpjrJhFfEwH&#43;Oswo6y0aPFJBSiKl76Juq6rMvPF258OBvDKimhedVUst9EKJM3Yga/a7ehKcxmE5dv&#43;w
+  EV5Q9hReAMo0wTWlPvNbHF4yGoe3jMbBNaNx/57RX1dNiUVifgYa5JgBjkNi&#43;03qEOAZw9cz6GmX1wd0
+  eU/UwM21cJ/w&#43;55vvCaMFLoJUaaIwODC/kjV0jrXWsOxR0DaeVF/3&#43;QC/Xz30&#43;gvY7G1NSt4rq2zLeRH
+  2IzO3Rf0J8&#43;J3TY1nIuaCDzFZu4YkM4802TLmoudov/C7AxO2H9pJehG08mMO&#43;ut2jWz18M3zjh8I6iH
+  iZvHa7W8jGoJx5PXOnkhXWXns&#43;i1hs6ooU9Lrvh&#43;J8pPNFeNIDIzss5vKq0hWrqPihDrXOD/aXng0vZ6
+  2b2y/dNqAa90sEmjdaCvcb7CC/u6Zndb2C/X&#43;rxDmDeHb2QdGJsYKTwrid4p6TgdX2yNUzezksolEVms
+  40dDBS38F6Le3N&#43;h//U/oY2XWBFhj2sCRauFXgLN/sftr788/PTLw/30qoLi2dLDH4ko&#43;SLBIl/qTYA7
+  nAJqK&#43;cnFG&#43;wUkRsPtA5yW5MWpnF6acP9799SBdfu&#43;CngN42QhCmHIZBNk3pNz1M/KH9HcZ7F/72y82n
+  7DfvIzEWIkjRYIGZoowg44Jw0td140DzATcsX94TYQ6EaqF/AuQvfwWNn/PD7sz29fVzXnJGRm3sEyBq
+  UpFcL3ds3PZNWDhJtt00PoHLgcq&#43;3RQVZRrRpWy3qSS3YlMrrpkt8btVU1K2ckeUmeoQQMtWRDBS2pj/
+  9vt5hC&#43;3ABkj3jC99KHlRcOy1u9HM&#43;zxzJrRHs/8uZFKf8BK2hWV8f7GWjjTCPqo6ZPgOl4lw0jWXxsJ
+  knMBXfvgVP8LLQjv4ZkLr451MXf2mdRx9s0&#43;HN2lfVxUV19w2RD7LtLTMvqlxOPfNIq/pWV5y4Wwh6/E
+  iSP&#43;1lDv6gLECiua&#43;&#43;e82W6ULlVVJm&#43;6jjEJbBAcBAdO&#43;wIGuwWB9oBnmm0G2Dclz1dE6Ac4BYcoP6mw
+  Cu78YTYmHiAaQjuZwFLZNzjL&#43;kSEfmgHI4SeChjvy1twXde2WGFTVEDQpj7wWqfteBGeWgt7rlPreSZd
+  vL76&#43;v8bV6N19z&#43;mGiGBxVh3twoi8M9PxnXKNSmuOusFOm32Dc600f&#43;SR8oK/ujyZGIoBp7Ng56&#43;UrVB
+  bgOMnYTYqHahNcHEBbRP6V//9/9J4jQ3z/02ZFkOWZqXg72bvuPUbQXzIbjMorsL5p4uGC7DvcBoAo82
+  g5oFqCnjVK/pjFCKpvQdl6AqtQbFQybZ5&#43;GFjbIzjx9uiDmXB1RcW/&#43;VMdZM1yha78Zt6MtkLnTmm17n
+  Vs1eWN2&#43;1j2kGqxD2jfpLE8Sq6Pv6rRDyyUq8plU7yng57Kg26J2aO18Fj63U8o/yqyYddYqBtVcsHCf
+  RX23ZJ9D5VBLHtZ7tkuxzZX3&#43;&#43;njTj7SBY4tk&#43;vaN8xdUO/wEyRUuNrUZNelPOe7bgH81ZwLd4nTERfz
+  7DVtqsqXWsmci1LvpHsxxoVL4WBhegsn4LwUA02z0hqOtmiacX5fC2vPqR/SOGHWL6todyO4sN7BnhHo
+  LHG&#43;mmQCrYHC&#43;XMfeJqqAi29ueTUmvyj5FmUdRqGRk/36J1kd4/BH9rTM6Rl6tLs71a5iM7dhfoc6jtN
+  dYfC8/fkmBzt2uaxpWbaenw&#43;tbuq8tksCGpzv85JZlsmc7v3zwyomrqH7tsDcgH1nd7yzLr3DBQjLOFT
+  dODO5osu8IQle0EtO8vwkjo7TXZY0QS7Vlr4ndAXbIHhi90FNHf63YV19YeYLXX2YoYpxk4LtQt80mKz
+  yFl8KW17msfldfcqraeQl1hQmZRYKt2te/eg2lOuiiqzAp1Ecp135rGQYp0HrgFOslFV/RSCm3072ZqX
+  WNGSZCDQSfJIZg3dggdqp&#43;E58b6GrvmPLX5dYrlUvE7uH&#43;7h4NoPwYGep7VYBxlnIWZPXTCZccepyjZh
+  sEepTdKeEYIEeK9tHbm144b21qIeYlieI7Pk7zkYRunlw7eRQeFzi7e1RWGhmtocop7cLMw3rMFdYIf9
+  Q8BNyGAcC25deKaAGolxh0nF2TgQK3s0ymCudoO52HsdO2CYlQXRASi4T8iEg9N8zVYTtSTIOnMh49UJ
+  &#43;03mAldkYA9ZMQscLZ7qPC0hG0UGOkCFOxDOGkJwlcB/dKInz2Dr1YC2e2faHQOWHXZuS&#43;huPzjDpo4z
+  1eRGnNehd1jz6lS8z6k49CA&#43;qUpGtYjXOjiuDvAaKyxQbf21J&#43;kSBjNvV2GP1bS7poehF7giCKrvSFQJ
+  /3VyeTTc4eIYRqeVnhv7k7S1o3bwpGBtGBKeZwGua9MvrMd9v&#43;Cms2WgcA8pHzWxGsBt34THwxwuqh5q
+  1ZSK1iU5dlI2YG&#43;crov5FNByUrjDRRJoWucJZnROpNp6W6osY6eg3tY&#43;KEjUkhdI2imRVFgMJAIhk2TD
+  eMkXG3vLUXudFyvMpvzDJegg4G6hzF95cz7y3sIcpfT8ZtxR499jTtCS7oKCsyrcVTzb8&#43;xbLojbrWB5
+  X4xwOE0FepEMt9b2dnJoAEbW/o5N3iY8WWEjiTgqsenvJyQ/KeFJZUNUPlgujg97H3aD1kSYa7w66KOH
+  wiHNJ0C6D8n70JTATFL9aqVoRYTLm&#43;Zlsc&#43;ilwI/4JzXBLyAofUmcQpJv3cUgBCMCT0NaKgIT8C3by2D
+  cI4JKR7yfILzeR9ub7OHW38/ggU9LS3BlTk3IfAzgiNw7OHo2tBxK&#43;GdVqM8LqzMAG7wpThQy9xhMaxw
+  N0WGR7e601FCwG&#43;3gRxlOa8oW&#43;gVfLeNELXShdYJF/liPXtdkQ0QtAFfDBz6YOwz9C&#43;xvUnHRe17gY5&#43;
+  P9L2cRuEWlNeTsbsC0p7Po9UXMB1nB4e1YIyhf7DZ/KkVqHWAOBdSS6i3T/g9Ay2U9SnqLcOVHDiUGCK
+  /vp/YhHopLqKAPk5bNlXILuMKclC4OrkccsBeJ8svdvTfW7z6Od&#43;bAjL2IFeVGHoxKksaFpcUKM9/82A
+  XQ9qWlJWUpYnX&#43;4/InM3HsJ6ORcU/Z3MEGzwpFLZGcZ7poiY45z0R9tvqtS3mvsjqBITLyqIrGUFsC5i
+  VAUDibPDXNUH4AM3axyezioL1EW1ORsG47XKXLKMqOGkesbhdmAGOe&#43;k7T63l3Ct94yKIgnuCETvK1x/
+  xLSE3EFg9JtAAKn9JgNU8J50yBAxge&#43;nmHL2Vzz157DT9I4/SZmGY0fFv9KyxOkU7aHbJbRNwSXUJ7bM
+  lDKa2KnDA61IbD6V2FuS3IVJp9gycdN8uYYOtM0XXKqHG&#43;epxg8d&#43;nh8i8T6egS3ySRZlHyGy2t7T6u8
+  bvefJHWJc&#43;IPKRlpzrSN8oXberCqX7b92/3qPHsrOMFGVXUWhwT3bTdg8CrH5uqz8MzO4JTOpVJ1cR2e
+  4Wko7eGdSY4VLinDKW/s1vAHgfU&#43;9gPHfMDKvDKif8vMm/W3&#43;KYpKIdN57G/k9JE38LFrXDNJMTdCT8m
+  ds/n6hELYmJwxgQEK6Jwe7Hyg8By6Y8PGTkL12kyncZcMyOXOgxwvxdkrYHirCnIOhNNqc2xhft7DQvK
+  7oTdR1oQZGlo9wLZU7HIGiN1Bgpl9NTk7ZqgNaM7g3SAZlnFcA4gHlxM6&#43;RX47rLxe31R&#43;5K8BNGXJfU
+  B&#43;LOtr6utu3zeNWSwAJSeKpnyRcLUiDKkOIgUOH81/v2HnEs4TSUNRHhZeOSKP2FVfbu4evfaSRNy2O8
+  IDK7I3PclAoWDvWqU7uG/bsyXVong6VFVZmbjL9ggXBRJcF9wbFnlIWjl0VL5IvEWgHHRVsntqHrpeJO
+  op7wtpBoz7txdnYF4Obh/mWuQNwW2Wap7qimBdqRLRDoMeiMCPcp&#43;KzPHYD06TaLsxtAkzs1TPJ8WGvY
+  Z1DWcbUEpemX51K9v0in2WXndHyzuxf0Q8Jk0z8lhtRdrFif244flP&#43;gDR/UrJZNNWOYlnKqHvrgEbN4
+  j6IJG/BzadzdW5/Jgs7gNKCzOjzbWhshm2CNy4JOcTy1hTrzAOMBgwaKzJbUEVUFqOlLs9HOyNaTmnVm
+  J7amvDrWnXFiaqcqLtF&#43;X2vnB9dOv&#43;e&#43;Vsg5FVLmyeGHXpnrv&#43;s/1DV1H6CgGkZB&#43;Ao7DyVc&#43;lrTgvAS
+  s/TLh9t9mBusFE7sR6Y1xGDVINhC8/cFOXAl/uOCqOulO9v070usJK7rxH6rHD9xeyd4U18FhzsuNCFl
+  RKWPFjQF9Ju6tjc6dzVOcGqDww8ObvDwk2xn9gp272j&#43;ey2PvRJ3q&#43;ji9LGWBsRdkK71adPTp6oc0jPF
+  7O&#43;xltdW6zdz7zs0tmTg7nc9JGBBcJrPF98vYE/nIfVYy/TXF2KX7e0/6zUgPlcnGPSPYoFwo/j2gt4/
+  7t61nIGFPM87CcetSu5DMauBNcnpnOY7cMattl5Oi62BsxQgxhWqdZTPgS8VZgUWBZo1Sq8UFmi2OXhn
+  Ut&#43;Sa5kLWtuR9B9uURWW2A&#43;cLv1khc16vAH4Z1MNOWAi&#43;LyAiMrRpqlQXTYLyrQcKjp&#43;cbq6N02VtQJp
+  4XGNoR3ARgpU0lkA2t1x7jxiN011bfkAh27KMrnJc5VEEfx6WlEIIqX&#43;AgKsNtpKrDHLzZ3xSBIs8qWR
+  3CL7FGwDx1VHkQt6Tq2HfGBAqKXrlWfGFZGG6aOthDG9bi0XRoNo0WVNBHY&#43;dcDsULycmqsa2DrgqY1a
+  ckG/kgKtyMbY0SV5yUeJpKyMlwzIhQQv9bURBK1DsQ7Fyb2hvIIigYCn8ieg8SdPEXht5HTAUW9dgd6G
+  5Xm7FBbUhDp02lSeQ5vK86AVAwdCLV0QzHC5UTSXhh0QQqmiqWonoMOOd0dKokihWTbYcmD&#43;YjgQbDlr
+  VMwMQ4dCulxWjiGX3v47KnMujBYT9Bw2Byqbewov6yVlQDVBz6lXUAb619MEXnCG6hJviABmSGileD0z
+  tWaDniPBAQ/qw4Ud76diAXT962kqB5LKHeUtzuF&#43;f1QRKQlbGDO2qV6elgQ&#43;zIKYi7RcVlQbw9Khli7I
+  3OTABh3nHcEMEkCgpRZUGWpBfXt&#43;Z2kBhfGKIEWeFNKCHIzfInppzhclsRsYoqgT78kQLNQykIG4l1nP
+  JXKXx4FQSPBSj4Rpr0kQsGHHs&#43;9dmmWDjvM&#43;18eJa4YJebr9agwcG/Y8v7sqOIIbOtQwx6dTDSPSHpoN
+  4iHBSf0XnyGZL0nRlKZxdAitVCMYLg0fgo7zM84VXVO1sZdUQua2iK20IvZhaOR81EsUZiYXRS7oOWST
+  L7HpfC7seYw/lqRYEOgAbSzkM2QugoiiMOolOPujIcK0MR9x3A9EyqWE9mmDnmNm&#43;YFjDGgYIIcpSDBn
+  jaI&#43;qZVkzVMrYyOey3OsiB3sfMRxP&#43;KcgyUQ6FAdoo90uQ2jc2qezy1Ah&#43;rl/V3A3ewM0bfTmPuDo6hP
+  cpJww28Uwa&#43;n&#43;Rtxo6iNBNwdN8FG0W5mL7VtskESS/FycJVqFJmAo9pLJ6PIhjwdrqmKIhNwVHs1UhTZ
+  UEuvDdH3z87VPVHUiXsZdzNOFPmw4wVX00RREPP8rYtoomib6KQ/A8rnvI3DTTFRZEOePngXTBQNM9pU
+  cLVLFNmQp/uO&#43;7nTZ91VLVHkgiHHPu1tsOXYO1GiyIcdz16WEEU21NKHL0CIol0sn7J/dUEUbdFaWXu1
+  QBT5sOeZw3mjyIY8HU7hjCIT8FQ4XieKTMBT7REyUeSCnuMPMYmiNuK5nZMroqhLaKUIrgyXYF/aevum
+  pq19i&#43;ltNIyiHqWV6&#43;wijKIepStXtAL&#43;WaM3KkWR/vGUdqdDFAWxlm9956PIhz3POXVHkQ&#43;3vNb1LIrC
+  qJcwE9yHdm5rnbqiyIY83XplRZELBhznFRVFQczxwc0piuDX06wfUBS5oOd0fGqiqEvwUsoYrn8dzTmv
+  RJELhpyycIyy6NBNP7XBkCPaXhxEQwnjXhJFbSTkWhNt0HPgM2oUmUBLrVwB2mDLMYv7UeSCnlNCpX8p
+  fX3bpdkosiFHh&#43;XYKIJfT3MrlFHkw57XXbyKoh7FyXWXP6KoS/BSvSWJKOqTnOQ/zYvcP5vqL/9/AGvh
+  r0fb9QAA&#34;))
+  
+  
+  LET SlowGlobRegex &lt;= if(condition=S.DropVerySlowRules,
+    then=SlowGlobRegex, else=&#34;RunSlowFileGlobs!!!&#34;)
+  
+  -- Group the targets for faster searching.
+  LET TargetTable &lt;= SELECT Target,
+    enumerate(items=dict(Rule=Rule, Glob=Glob, Ref=Ref)) AS Rules
+  FROM parse_csv(accessor=&#34;data&#34;,
+  filename=GlobTable)
+  GROUP BY Target
+  
+  //  Build a lookup cache on target.
+  LET Lookup &lt;= memoize(query={
+    SELECT * FROM TargetTable
+  }, key=&#34;Target&#34;)
+  
+  -- Extract all rules within the required target. Uses the memoized
+  -- structure above.
+  LET FilterTable(Required) =
+    SELECT Required AS Target, *
+    FROM flatten(query={
+      SELECT * FROM foreach(row=get(item=Lookup, field=Required).Rules)
+    })
+    WHERE if(condition=Glob =~ SlowGlobRegex,
+             then=log(level=&#34;INFO&#34;,
+                      message=&#34;Dropping rule %v/%v because it is too slow: %v&#34;,
+                      dedup=-1,
+                      args=[Target, Rule, Glob]) AND FALSE,
+             else=TRUE)
+  
+  LET Expand(FilteredTable) = SELECT * FROM foreach(
+  row=FilteredTable,
+  query={
+      -- If there is a reference, resolve it from the table recursively.
+      SELECT *
+      FROM if(condition=Ref AND MaybeLOG(
+         Message=&#34;%v/%v: Resolving Ref %v&#34;,
+         Args=[Target, Rule, Ref]),
+      then={
+         SELECT * FROM Expand(
+            FilteredTable={
+               SELECT * FROM FilterTable(Required=Ref)
+            })
+      }, else={
+         SELECT Target, Rule, Glob FROM scope()
+         WHERE (Glob &amp;&amp; MaybeLOG(
+           Message=&#34;%v/%v: Glob is %v&#34;,
+           Args=[Target, Rule, Glob])) || TRUE
+      })
+  })
+  
+  -- Collect all the top level targets that the user selected.
+  LET Collections(Targets) = SELECT Target &#43; &#34;/&#34; &#43; Rule AS Rule, Glob
+  FROM Expand(FilteredTable={
+        SELECT Target,
+              Rules.Rule AS Rule,
+              Rules.Glob AS Glob,
+              Rules.Ref AS Ref
+       FROM flatten(query={
+         SELECT * FROM TargetTable
+         WHERE get(item=Targets, field=Target)
+         AND MaybeLOG(
+           Message=&#34;Collecting target %v, Rules: %v&#34;,
+           Args=[Target, Rules.Rule])
+       })
+  })
+  GROUP BY Rule, Glob
+  
+  // In ExcludeSigned and HashOnly we dont upload signed binaries.
+  LET ShouldUploadSignedBinary &lt;= dict(
+    ShouldUpload = NOT CollectionPolicy =~ &#34;ExcludeSigned|HashOnly&#34;)
+  
+  // In HashOnly mode we never upload anything.
+  LET ShouldUploadAnyFile &lt;= dict(
+    ShouldUpload = NOT CollectionPolicy =~ &#34;HashOnly&#34;)
+  
+  LET DoNotUpload &lt;= dict(ShouldUpload=FALSE)
+  
+  // Determine if we should upload the file based on signature.
+  LET ShouldUpload(Details) = if(
+    condition=OSPath =~ TrustedPathRegex OR
+      ( MaxFileSize &gt; 0 AND Details.Stat.Size &gt; MaxFileSize ),
+    then= log(dedup=-1,
+              message=&#34;Skipped upload of %v because it too large: %d&#34;,
+              args=[OSPath, Details.Stat.Size]) &amp;&amp;
+          ( Details &#43; DoNotUpload ) ,
+    else=if(
+         // What to do about binaries? If they have an issuer name then
+         // they are signed.
+         condition=Details.Signatures.IssuerName,
+         then=Details &#43; ShouldUploadSignedBinary,
+         else=Details &#43; ShouldUploadAnyFile))
+  
+  // The DOS header stores the PE signature offset at byte 60.
+  LET ReadU32(OSPath, Offset) = parse_binary(
+    filename=OSPath, profile=&#34;[]&#34;, struct=&#34;uint32&#34;, offset=Offset)
+  
+  // Read the four-byte PE signature only when it fits inside the file.
+  LET HasPESignature(OSPath, Size, Offset) =
+    Offset &gt;= 64 AND Offset &lt;= Size - 4 AND
+    ReadU32(OSPath=OSPath, Offset=Offset) = 17744
+  
+  LET IsPE(OSPath, Size) = Size &gt;= 68 AND
+    parse_binary(filename=OSPath, profile=&#34;[]&#34;, struct=&#34;uint16&#34;, offset=0) = 23117 AND
+    HasPESignature(OSPath=OSPath, Size=Size, Offset=ReadU32(OSPath=OSPath, Offset=60))
+  // If the file is a binary, also add authenticode information.
+  LET MaybeBinary(OSPath, Details) = ShouldUpload(Details=if(
+    condition=Details.IsPE,
+    then=Details &#43; dict(Signatures=authenticode(filename=OSPath)),
+    else=Details))
+  
+  
+  // Hash the file if it is not too large
+  LET MaybeHash(OSPath, Details) = if(
+    condition=NOT OSPath =~ TrustedPathRegex AND
+      Details.Stat AND Details.Stat.Size &lt; MaxHashSize,
+    then=Details &#43; dict(Hashes=hash(path=OSPath),
+                        IsPE=IsPE(OSPath=OSPath, Size=Details.Stat.Size)),
+    else=Details)
+  
+  // Calculate the details column with hashes and magic.
+  LET _GetDetails(OSPath) = MaybeBinary(
+    OSPath=OSPath,
+    Details=MaybeHash(
+       OSPath=OSPath,
+       Details=dict(filename=OSPath,
+                    Stat=OSPath &amp;&amp; stat(filename=OSPath))))
+  
+  // Cache the hashing for speedup on newer binaries.
+  LET GetDetails(OSPath) = if(condition=version(function=&#34;cache&#34;) &gt;= 2,
+  then = cache(period=100000,
+               lambda=&#34;OSPath=&gt;_GetDetails(OSPath=OSPath)&#34;,
+               name=&#34;GetDetails&#34;, key=OSPath),
+  
+  // Older versions can work without a cache.
+  else = _GetDetails(OSPath=OSPath))
+  
+  
+  
+
+    // Extract the binary from the command line
+    LET ExpandPath(Path) = expand(path=Path)
+
+sources:
+- name: SearchGlobs
+  query: |
+
+    LET Targets &lt;= to_dict(item={
+      SELECT _value AS _key, TRUE AS _value
+      FROM foreach(row=Targets &#43; HighLevelTargets)
+    })
+
+    LET AllCollections &lt;= Collections(Targets=Targets)
+
+    LET GlobLookup &lt;= memoize(query=AllCollections, key=&#34;Glob&#34;)
+
+    LET _ &lt;= MaxFileSize &gt; 0 &amp;&amp; MaybeLOG(
+      Message=&#34;Limiting file acquisition to MaxFileSize %v bytes (%v)&#34;,
+      Args=[MaxFileSize, humanize(bytes=MaxFileSize)])
+
+    SELECT * FROM AllCollections
+    --WHERE Glob
+
+  notebook:
+  - type: none
+
+    name: quick_link
+    env:
+    - key: text
+      value: Triage Files
+    - key: icon
+      value: folder
+    - key: os_filter
+      value: linux
+    - key: weight
+      value: &#34;15&#34;
+
+- name: All Matches Metadata
+  query: |
+    LET AutoGlobs = SELECT * FROM AllCollections
+       WHERE Glob
+
+    // UAC globs may be directories in which case we fetch all the files in them.
+    LET AllGlobs = SELECT Type,
+        Size,
+        OSPath AS SourceFile,
+        Btime AS Created,
+        Ctime AS Changed,
+        Mtime AS Modified,
+        Atime AS LastAccessed,
+        Data,
+        get(item=GlobLookup, field=Globs[0]).Rule AS Rule,
+        PreferredAccessor AS Accessor,
+        dict(Globs=Globs) AS Data,
+        &#34;Glob&#34; AS Type
+    FROM foreach(row={
+        SELECT *
+        FROM glob(globs=AutoGlobs.Glob,
+                  accessor=PreferredAccessor,
+                  root=RootDirectory)
+    }, query={
+        SELECT * FROM if(condition=IsDir,
+        then={
+            SELECT *
+            FROM glob(globs=&#34;**&#34;, root=OSPath,
+                      accessor=PreferredAccessor)
+        }, else={
+            SELECT *, Globs
+            FROM stat(accessor=PreferredAccessor, filename=OSPath)
+        })
+    })
+
+    LET AllResults &lt;= SELECT Type,
+                             SourceFile,
+                             Size,
+                             Created,
+                             Changed,
+                             Modified,
+                             LastAccessed,
+                             Accessor,
+                             Data
+    FROM chain(async=WORKERS &gt; 0,
+      
+      Globs=AllGlobs
+    )
+    WHERE log(level=&#34;INFO&#34;, message=&#34;Found %v for rule %v&#34;, args=[
+              SourceFile, Rule], dedup=10)
+
+    SELECT * FROM AllResults
+
+
+
+- name: Uploads
+  notebook:
+    - type: vql
+      template: |
+       // This cell generates other cells to preview the collected
+       // data.  DO NOT recalculate this cell - each time new cells
+       // will be added. Instead delete the notebook and allow
+       // Velociraptor to recreate the entire notebook.
+       LET ArtifactsWithResults &lt;= if(condition=version(plugin=&#34;enumerate_flow&#34;) &gt; 2,
+       then={
+         SELECT
+           Data.VFSPath.Components[3] AS Artifact,
+           Data.VFSPath.Components[-1] AS Source,
+           Data.Rows AS Rows,
+           humanize(bytes=Data.Size) AS Size,
+           humanize(bytes=Data.CompressedSize) AS CompressedSize
+        FROM enumerate_flow(client_id=ClientId, flow_id=FlowId)
+        WHERE Type = &#34;Result&#34; AND Rows &gt; 0
+       }, else={
+         SELECT pathspec(accessor=&#34;fs&#34;, parse=Data.VFSPath)[4] AS Artifact ,
+           pathspec(accessor=&#34;fs&#34;, parse=Data.VFSPath)[-1][:-5] AS Source ,
+           stat(accessor=&#34;fs&#34;, filename=Data.VFSPath &#43; &#34;.index&#34;).Size / 8 AS Rows
+         FROM enumerate_flow(client_id=ClientId, flow_id=FlowId)
+         WHERE Type =~ &#34;Result&#34; AND Rows &gt; 0
+       })
+
+       LET _ &lt;= SELECT notebook_update_cell(notebook_id=NotebookId, type=&#34;vql&#34;,
+       input=format(format=&#39;&#39;&#39;
+       /*
+       # Results From %v
+       */
+       SELECT * FROM source(source=%q, artifact=%q)
+       &#39;&#39;&#39;, args=[Source, Source, split(string=ArtifactName, sep=&#39;/&#39;)[0]]),
+       output=format(format=&#39;&#39;&#39;
+       &lt;i&gt;Recalculate&lt;/i&gt; to show Results from &lt;b&gt;%v&lt;/b&gt; with &lt;b&gt;%v&lt;/b&gt; rows
+       &#39;&#39;&#39;, args=[Source, Rows])) AS NotebookModification
+       FROM ArtifactsWithResults
+
+       /*
+       # Results Overview
+       */
+       SELECT Source, Rows FROM ArtifactsWithResults ORDER BY Source
+
+    - type: vql_suggestion
+      name: Post process collection
+      template: |
+        /*
+
+        # Post process this collection.
+
+        Uncomment the following and evaluate the cell to create new
+        collections based on the files collected from this artifact.
+
+        The below VQL will apply remapping so standard artifacts will
+        see the KapeFiles.Targets collection below as a virtual
+        Windows Client. The artifacts will be collected to a temporary
+        container and then re-imported as new collections into this
+        client.
+
+        NOTE: This is only a stop gap in case the proper artifacts
+        were not collected in the first place. Parsing artifacts
+        through a remapped collection is not as accurate as parsing
+        directly on the endpoint. See
+        https://docs.velociraptor.app/training/playbooks/preservation/
+        for more info.
+
+        */
+        LET _ &lt;= import(artifact=&#34;Windows.KapeFiles.Remapping&#34;)
+
+        LET tmp &lt;= tempfile()
+
+        LET Results = SELECT import_collection(filename=Container, client_id=ClientId) AS Import
+        FROM collect(artifacts=[
+                       &#34;Windows.Forensics.Usn&#34;,
+                       &#34;Windows.NTFS.MFT&#34;,
+                     ],
+                     args=dict(`Windows.Forensics.Usn`=dict(),
+                               `Windows.NTFS.MFT`=dict()),
+                     output=tmp,
+                     remapping=GetRemapping(FlowId=FlowId, ClientId=ClientId))
+
+        // SELECT * FROM Results
+
+  query: |
+    -- Upload the files. Split into workers so the files are uploaded
+    -- in parallel.
+    LET uploaded_files = SELECT *
+    FROM foreach(row={
+       SELECT *
+       FROM AllResults
+       WHERE Size &gt; 0
+       GROUP BY SourceFile
+       },
+          workers=WORKERS,
+
+          // Do the heavy lifting in a thread
+          query={
+            SELECT * FROM foreach(row={
+              SELECT GetDetails(OSPath=SourceFile) AS Details
+              FROM scope()
+            }, query={
+              SELECT timestamp(epoch=now()) AS CopiedOnTimestamp,
+                     Created,
+                     Changed,
+                     LastAccessed,
+                     Modified,
+                     SourceFile,
+                     Size,
+                     Details,
+                     if(condition=Details.ShouldUpload,
+                        then=upload(file=SourceFile,
+                                    accessor=Accessor,
+                                    mtime=Modified)) AS Upload
+              FROM scope()
+          })
+      })
+
+    -- Separate the hashes into their own column.
+    SELECT CopiedOnTimestamp,
+           SourceFile,
+           Upload.Path AS DestinationFile,
+           Size AS FileSize,
+           Details.Hash.SHA256 AS SourceFileSha256,
+           Created,
+           Changed,
+           Modified,
+           LastAccessed,
+           Details,
+           Upload
+    FROM uploaded_files
+
+
+column_types:
+- name: CopiedOnTimestamp
+  type: timestamp
+- name: Data
+  type: json/1
+- name: Details
+  type: json/1
+
+<script>hljs.highlightAll()</script>
+
+</code>
+</pre></div></article><footer class=book-footer><div class="flex flex-wrap justify-between"><div></div><div></div></div><div class="flex flex-wrap justify-between"><span><a href=/docs/blog/developing/ class="flex align-center"><svg class="book-icon" aria-hidden="true"><use href="/iconset.min.075abc2f4b2a115c7499b9f31325aecb3d24f471b1e8f41b8a634e4913b10214.svg#backward"/></svg>
+<span><span class=icon><i class="fa-solid fa-code"></i>
+</span>Developing Targets
+</span></a></span><span><a href=/docs/linux.triage.uac/rules/ class="flex align-center"><span><span class=icon><i class="fa-solid fa-book"></i>
+</span>Rules
+</span><svg class="book-icon" aria-hidden="true"><use href="/iconset.min.075abc2f4b2a115c7499b9f31325aecb3d24f471b1e8f41b8a634e4913b10214.svg#forward"/></svg></a></span></div><script>(function(){document.querySelectorAll("pre:has(code)").forEach(e=>{e.addEventListener("click",e.focus),e.addEventListener("copy",function(t){if(t.preventDefault(),navigator.clipboard){const t=window.getSelection().toString()||e.textContent;navigator.clipboard.writeText(t)}})})})()</script></footer><label for=menu-control class="hidden book-menu-overlay" aria-hidden=true></label></main></div></body></html>
